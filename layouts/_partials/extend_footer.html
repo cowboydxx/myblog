@@ -1,5 +1,4 @@
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <canvas class="matrix-rain" id="matrix-rain" aria-hidden="true"></canvas>
     <div class="welcome-panel">
         <p class="welcome-kicker">// WELCOME TO JF</p>
         <h2 class="welcome-title" id="welcome-title">哎呦，不错哦</h2>
@@ -53,58 +52,4 @@
     });
 })();
 </script>
-<script>
-(function () {
-    var canvas = document.getElementById('matrix-rain');
-    if (!canvas || !document.body.contains(canvas)) return;
-    var ctx = canvas.getContext('2d');
-    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-    var fontSize = 16;
-    var columns = 0;
-    var drops = [];
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        columns = Math.ceil(window.innerWidth / fontSize);
-        drops = [];
-        for (var i = 0; i < columns; i++) {
-            drops[i] = Math.random() * (window.innerHeight / fontSize);
-        }
-        ctx.fillStyle = 'rgba(2, 6, 10, 0.85)';
-        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-
-    function draw(loop) {
-        if (!document.body.contains(canvas)) return;
-        ctx.fillStyle = 'rgba(2, 6, 10, 0.1)';
-        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-        ctx.font = fontSize + 'px "Cascadia Code", monospace';
-        for (var i = 0; i < columns; i++) {
-            var ch = chars.charAt(Math.floor(Math.random() * chars.length));
-            var x = i * fontSize;
-            var y = drops[i] * fontSize;
-            if (y > 0 && y < window.innerHeight) {
-                ctx.fillStyle = Math.random() > 0.97 ? 'rgba(190, 255, 215, 0.95)' : 'rgba(0, 255, 106, 0.8)';
-                ctx.fillText(ch, x, y);
-            }
-            if (y > window.innerHeight && Math.random() > 0.9) {
-                drops[i] = 0;
-            }
-            drops[i]++;
-        }
-        if (loop) {
-            window.requestAnimationFrame(function () { draw(true); });
-        }
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    draw(!reduced);
-})();
-</script>

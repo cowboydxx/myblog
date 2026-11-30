@@ -419,17 +419,6 @@ body::after {
     color: var(--accent);
 }
 
-/* ---------- 数据雨 ---------- */
-.matrix-rain {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.78;
-    pointer-events: none;
-}
-
 /* ---------- 欢迎页 ---------- */
 .welcome-overlay {
     position: fixed;
@@ -934,6 +923,135 @@ body::after {
     color: var(--accent);
 }
 
+/* ---------- 学习心得模块 ---------- */
+.notes-modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.module-card {
+    --module-accent: var(--accent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(8, 13, 21, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--module-accent), transparent);
+    opacity: 0.8;
+}
+
+.module-1 { --module-accent: #00e5ff; }
+.module-2 { --module-accent: #8b5cf6; }
+.module-3 { --module-accent: #ff2fb3; }
+.module-4 { --module-accent: #f59e0b; }
+
+.module-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--module-accent);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 24px rgba(0, 229, 255, 0.08);
+}
+
+.module-index {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--module-accent);
+}
+
+.module-title {
+    margin: 0.45rem 0 0.35rem;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+}
+
+.module-desc {
+    margin: 0;
+    min-height: 2.6em;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.module-count {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--secondary);
+    opacity: 0.7;
+}
+
+.notes-latest {
+    margin-top: 2.4rem;
+}
+
+.notes-heading {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+}
+
+.note-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.note-row:hover .note-title {
+    color: var(--accent);
+}
+
+.note-date {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--secondary);
+}
+
+.note-title {
+    flex: 1;
+    font-size: 0.92rem;
+    color: var(--primary);
+    transition: color 0.2s ease;
+}
+
+.note-section {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--secondary);
+    opacity: 0.7;
+}
+
+.notes-empty {
+    padding: 32px 20px;
+    text-align: center;
+    border: 1px dashed rgba(126, 160, 210, 0.28);
+    border-radius: 14px;
+    background: rgba(8, 13, 21, 0.55);
+    color: var(--secondary);
+    font-size: 0.88rem;
+}
+
 /* ---------- 友链 ---------- */
 .friend-section {
     margin-top: 2rem;
@@ -1086,6 +1204,10 @@ body::after {
 /* ---------- 响应式 ---------- */
 @media (max-width: 700px) {
     .home-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-modules {
         grid-template-columns: 1fr;
     }
 

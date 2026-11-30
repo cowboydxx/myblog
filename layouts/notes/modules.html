@@ -1,0 +1,40 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="page-description">{{ . }}</div>
+    {{- end }}
+    {{- with .Content }}
+    <div class="page-description md-content">{{ . }}</div>
+    {{- end }}
+</header>
+
+<nav class="notes-modules" aria-label="学习心得分类">
+    {{- range $i, $section := .Sections }}
+    <a class="module-card module-{{ add $i 1 }}" href="{{ $section.RelPermalink }}">
+        <span class="module-index">{{ printf "%02d" (add $i 1) }}</span>
+        <h2 class="module-title">{{ $section.Title }}</h2>
+        {{- with $section.Description }}
+        <p class="module-desc">{{ . }}</p>
+        {{- end }}
+        <span class="module-count">{{ len $section.RegularPages }} 篇</span>
+    </a>
+    {{- end }}
+</nav>
+
+{{- $latest := .RegularPagesRecursive.ByDate.Reverse }}
+<section class="notes-latest">
+    <h2 class="notes-heading">// 最新</h2>
+    {{- if $latest }}
+    {{- range first 5 $latest }}
+    <a class="note-row" href="{{ .RelPermalink }}">
+        <span class="note-date">{{ .Date.Format "2006.01.02" }}</span>
+        <span class="note-title">{{ .Title }}</span>
+        <span class="note-section">{{ .CurrentSection.Title }}</span>
+    </a>
+    {{- end }}
+    {{- else }}
+    <div class="notes-empty">还没有内容。先从周报开始，或者随便记一笔。</div>
+    {{- end }}
+</section>
+{{- end }}
