@@ -5,9 +5,13 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null default '游客',
   avatar_url text,
+  is_admin boolean not null default false,
   rules_accepted_at timestamptz,
   created_at timestamptz not null default now()
 );
+
+-- 已有项目升级时补列
+alter table public.profiles add column if not exists is_admin boolean not null default false;
 
 -- 2. 评论（page_key 用来区分歌曲 / 留言板）
 create table if not exists public.comments (
@@ -23,7 +27,20 @@ create table if not exists public.comments (
 create index if not exists comments_page_key_created_idx on public.comments (page_key, created_at);
 create index if not exists comments_parent_idx on public.comments (parent_id);
 
--- 3. 行级权限
+-- 3. 判断当前用户是否管理员
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((select is_admin from public.profiles where id = auth.uid()), false);
+$$;
+
+grant execute on function public.is_admin() to authenticated;
+
+-- 4. 行级权限
 alter table public.profiles enable row level security;
 alter table public.comments enable row level security;
 
@@ -36,6 +53,13 @@ create policy "users can insert their own profile" on public.profiles for insert
 drop policy if exists "users can update their own profile" on public.profiles;
 create policy "users can update their own profile" on public.profiles for update using (auth.uid() = id);
 
+-- 只允许改昵称/头像/规则同意时间，不能自己把 is_admin 改成 true
+revoke update on public.profiles from authenticated;
+grant update (display_name, avatar_url, rules_accepted_at) on public.profiles to authenticated;
+
+revoke insert on public.profiles from authenticated;
+grant insert (id, display_name, avatar_url) on public.profiles to authenticated;
+
 drop policy if exists "comments are publicly readable" on public.comments;
 create policy "comments are publicly readable" on public.comments for select using (true);
 
@@ -43,12 +67,15 @@ drop policy if exists "authenticated users can insert comments" on public.commen
 create policy "authenticated users can insert comments" on public.comments for insert with check (auth.uid() = user_id);
 
 drop policy if exists "users can update their own comments" on public.comments;
-create policy "users can update their own comments" on public.comments for update using (auth.uid() = user_id);
+create policy "users can update their own comments" on public.comments
+  for update using (auth.uid() = user_id or public.is_admin())
+  with check (auth.uid() = user_id or public.is_admin());
 
 drop policy if exists "users can delete their own comments" on public.comments;
-create policy "users can delete their own comments" on public.comments for delete using (auth.uid() = user_id);
+create policy "users can delete their own comments" on public.comments
+  for delete using (auth.uid() = user_id or public.is_admin());
 
--- 4. 注册时自动建 profile
+-- 5. 注册时自动建 profile
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -69,3 +96,8 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- 6. 管理员：先在 Authentication → Users 创建账号，再执行：
+-- update public.profiles
+-- set is_admin = true
+-- where id = (select id from auth.users where email = '1537803915@qq.com');

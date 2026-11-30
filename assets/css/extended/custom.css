@@ -1180,6 +1180,15 @@ body::after {
     color: var(--accent);
 }
 
+.cm-badge-admin {
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #f59e0b;
+}
+
+.cm-delete:hover {
+    color: #ff5c7a;
+}
+
 .cm-form {
     margin-bottom: 16px;
 }

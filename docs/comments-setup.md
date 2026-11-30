@@ -49,6 +49,27 @@ window.COMMENTS_CONFIG = {
 - Table Editor → `profiles`：查看注册用户和规则同意时间。
 - 普通用户只能改/删自己的评论，RLS 已经限制好。
 
+## 6. 管理员账号
+
+管理员可以编辑、删除**所有人**的评论，工具栏会显示「管理员」标记。
+
+1. Supabase → Authentication → Users → **Add user**
+   - Email：`1537803915@qq.com`（如果你的邮箱不是这个，换成实际邮箱）
+   - Password：**换一个新的**，不要用聊天里发过的那个
+   - 如果有 **Auto Confirm User**，勾上
+2. 到 SQL Editor 执行（把邮箱换成你的）：
+
+```sql
+update public.profiles
+set is_admin = true
+where id = (select id from auth.users where email = '1537803915@qq.com');
+```
+
+3. 在网站评论区用这个邮箱和密码登录，就会看到「管理员」标记和每条评论的「编辑 / 删除」。
+
+> 密码不要提交到仓库；`is_admin` 只能通过 Supabase 的 SQL 设置，前端改不了。
+> 文章和页面内容仍然在 GitHub 仓库里编辑；这个管理员账号管的是评论。
+
 ## 说明
 
 - `anon` key 是公开的，安全靠 RLS；**不要把 `service_role` key 放到前端**。

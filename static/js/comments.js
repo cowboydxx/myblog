@@ -277,6 +277,29 @@
         }
     }
 
+    async function adminEdit(c) {
+        var next = prompt('编辑这条评论', c.content);
+        if (next === null) return;
+        next = next.trim();
+        if (!next || next === c.content) return;
+        var res = await client.from('comments').update({ content: next }).eq('id', c.id);
+        if (res.error) {
+            alert(res.error.message);
+            return;
+        }
+        await loadAll();
+    }
+
+    async function adminDelete(c) {
+        if (!confirm('确定删除这条评论？')) return;
+        var res = await client.from('comments').delete().eq('id', c.id);
+        if (res.error) {
+            alert(res.error.message);
+            return;
+        }
+        await loadAll();
+    }
+
     async function loadAll() {
         var keys = appStates.map(function (s) { return s.pageKey; });
         var res = await client.from('comments')
@@ -329,6 +352,10 @@
                 bind.type = 'button';
                 bind.addEventListener('click', bindGitHub);
                 toolbar.appendChild(bind);
+            }
+
+            if (profile && profile.is_admin) {
+                toolbar.appendChild(el('span', 'cm-badge cm-badge-admin', '管理员'));
             }
 
             var out = el('button', 'cm-link', '退出');
@@ -462,6 +489,18 @@
                 renderApp(s);
             });
             actions.appendChild(reply);
+
+            if (profile && profile.is_admin) {
+                var edit = el('button', 'cm-link', '编辑');
+                edit.type = 'button';
+                edit.addEventListener('click', function () { adminEdit(c); });
+                actions.appendChild(edit);
+
+                var del = el('button', 'cm-link cm-delete', '删除');
+                del.type = 'button';
+                del.addEventListener('click', function () { adminDelete(c); });
+                actions.appendChild(del);
+            }
         }
         item.appendChild(actions);
 
