@@ -70,6 +70,6 @@ enableRobotsTXT = true
 
 [[menu.main]]
   identifier = "about"
-  name = "关于"
+  name = "自我介绍"
   url = "/about/"
   weight = 50

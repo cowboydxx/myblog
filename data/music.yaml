@@ -1,10 +1,10 @@
-# 上传音乐后，在 tracks 下面加一条记录。
-# 文件放在 static/music/ 目录里，文件名用英文。
+# 喜欢的歌放这里。MP3 放 static/music/，封面放 static/images/covers/。
 #
 # tracks:
-#   - title: "第一首歌"
-#     artist: "疾风亦有归途"
-#     file: "music/first-song.mp3"
+#   - title: "歌名"
+#     artist: "歌手"
+#     file: "music/song-one.mp3"
+#     cover: "images/covers/song-one.jpg"
 #     note: "2026-12-01"
 
 tracks: []

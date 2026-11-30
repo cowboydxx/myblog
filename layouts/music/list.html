@@ -12,6 +12,9 @@
         {{- range $i, $t := $tracks }}
         <article class="music-track">
             <div class="music-info">
+                {{- with $t.cover }}
+                <img class="music-cover" src="{{ . | relURL }}" alt="{{ $t.title }} 封面" loading="lazy">
+                {{- end }}
                 <span class="music-index">{{ printf "%02d" (add $i 1) }}</span>
                 <div>
                     <h2 class="music-title">{{ $t.title }}</h2>
@@ -25,7 +28,7 @@
     {{- else }}
     <div class="music-empty">
         <p class="music-empty-title">// NO TRACKS YET</p>
-        <p>第一首歌还在路上，做好之后就放上来。</p>
+        <p>还没有收藏歌曲，之后慢慢加。</p>
     </div>
     {{- end }}
 </section>

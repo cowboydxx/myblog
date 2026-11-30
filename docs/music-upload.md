@@ -1,41 +1,40 @@
 # 上传音乐
 
-音乐文件放在 `static/music/`，歌曲信息写在 `data/music.yaml`。
+首页播放器会播放 `data/music.yaml` 里的第一首，音乐页会列出全部。
 
-## 方法一：GitHub 网页上传（不用装 Git）
+## 文件放哪
 
-1. 打开仓库 `https://github.com/cowboydxx/myblog`
-2. 进入 `static/music/` 目录
-3. 点 **Add file → Upload files**，把 MP3 拖进去
-   - 文件名用英文、数字和短横线，例如 `first-song.mp3`
-   - 不要用中文和空格
-4. 打开 `data/music.yaml`，点右上角铅笔图标编辑，把 `tracks: []` 改成：
+- **歌曲**：`static/music/`，MP3 格式（浏览器原生解码），建议 128–320kbps。
+- **封面**：`static/images/covers/`，方形 JPG/PNG，建议 800×800，文件名用英文。
+
+## 添加一首歌
+
+1. 把 MP3 放进 `static/music/`，例如 `static/music/song-one.mp3`
+2. 把封面放进 `static/images/covers/`，例如 `static/images/covers/song-one.jpg`
+3. 编辑 `data/music.yaml`：
 
 ```yaml
 tracks:
-  - title: "第一首歌"
-    artist: "疾风亦有归途"
-    file: "music/first-song.mp3"
+  - title: "歌名"
+    artist: "歌手"
+    file: "music/song-one.mp3"
+    cover: "images/covers/song-one.jpg"
     note: "2026-12-01"
 ```
 
-5. 点 **Commit changes**，等 GitHub Actions 跑完（约 1 分钟），刷新 `/music/` 就能看到播放器。
+4. 提交推送，Actions 跑完后刷新首页 / 音乐页。
 
-## 方法二：本地
+## GitHub 网页上传（不用本地 Git）
 
-1. 把文件复制到 `static/music/`
-2. 编辑 `data/music.yaml`，加一条记录
-3. 提交推送：
-
-```bash
-git add .
-git commit -m "add music"
-git push
-```
+1. 打开 `https://github.com/cowboydxx/myblog/tree/main/static/music`，点 **Add file → Upload files** 上传 MP3。
+2. 打开 `https://github.com/cowboydxx/myblog/tree/main/static/images/covers`，上传封面。
+3. 打开 `https://github.com/cowboydxx/myblog/edit/main/data/music.yaml`，按上面的格式加一条。
+4. 点 **Commit changes**，等一分钟。
 
 ## 注意
 
-- 单个文件建议控制在 20MB 以内。GitHub 单文件上限 100MB，GitHub Pages 站点总量 1GB。
-- 文件名只用英文、数字和短横线，避免中文和空格。
-- 以后要做无损音质或大文件，建议把音频放到对象存储（Cloudflare R2、Backblaze B2 等），页面里只放外链。
-- 一条记录对应一个文件，`file` 字段写 `music/文件名.mp3`。
+- 只在个人站点放自己有权分享的音乐。公开分享别人的歌要注意版权，建议放试听片段或外链。
+- 单个文件建议 20MB 以内，GitHub 单文件上限 100MB。
+- 文件名用英文、数字、短横线。
+- 不填 `cover` 会显示默认的音符封面。
+- 想换首页播放的那首，调整 `tracks` 里的顺序即可，第一条就是首页播放器。

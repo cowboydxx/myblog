@@ -6,8 +6,8 @@
 
 - 日记：`content/diary/`
 - 学习心得：`content/notes/`
-- 音乐：`content/music/` + `data/music.yaml`
-- 背景图：`assets/images/cyber-city.jpg`（来自 Unsplash，免费授权）
+- 音乐：`content/music/` + `data/music.yaml` + `static/music/`
+- 背景图：`assets/images/bg-*.jpg`（CC 授权，来源见鸣谢页）
 
 ## 本地预览
 

@@ -20,6 +20,104 @@
     </footer>
 </article>
 
+{{- $tracks := hugo.Data.music.tracks -}}
+{{- $track := false -}}
+{{- if $tracks }}{{ $track = index $tracks 0 }}{{ end -}}
+<section class="home-player" id="home-player" aria-label="音乐播放器">
+    <div class="player-top">
+        <span class="player-kicker">// NOW PLAYING</span>
+        <a class="player-more" href="{{ "music/" | relURL }}">全部音乐 →</a>
+    </div>
+    <div class="player-row">
+        <div class="player-cover-wrap">
+            <div class="player-cover">
+                {{- if and $track $track.cover -}}
+                <img src="{{ $track.cover | relURL }}" alt="{{ $track.title }} 封面" loading="lazy">
+                {{- else -}}
+                <div class="player-cover-placeholder" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                {{- end -}}
+            </div>
+            <button class="player-toggle" id="home-player-toggle" type="button" aria-label="播放" {{ if not $track }}disabled{{ end }}>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+        </div>
+        <div class="player-main">
+            <div class="player-line">
+                <p class="player-title">{{ if $track }}{{ $track.title }}{{ else }}还没有歌曲{{ end }}</p>
+                <span class="player-time" id="home-player-time">0:00 / 0:00</span>
+            </div>
+            <p class="player-artist">{{ if $track }}{{ $track.artist }}{{ else }}等你想好放什么{{ end }}</p>
+            <div class="player-progress" id="home-player-progress" role="progressbar" aria-label="播放进度">
+                <div class="player-progress-fill" id="home-player-fill"></div>
+            </div>
+        </div>
+        <div class="player-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+    <audio id="home-player-audio" preload="metadata" {{ if $track }}src="{{ $track.file | relURL }}"{{ end }}></audio>
+</section>
+<script>
+(function () {
+    var player = document.getElementById('home-player');
+    var audio = document.getElementById('home-player-audio');
+    var btn = document.getElementById('home-player-toggle');
+    var fill = document.getElementById('home-player-fill');
+    var time = document.getElementById('home-player-time');
+    var bar = document.getElementById('home-player-progress');
+    if (!player || !audio || !btn) return;
+
+    function fmt(seconds) {
+        if (!isFinite(seconds)) return '0:00';
+        var m = Math.floor(seconds / 60);
+        var s = Math.floor(seconds % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function update() {
+        var duration = audio.duration || 0;
+        var percent = duration ? (audio.currentTime / duration) * 100 : 0;
+        fill.style.width = percent + '%';
+        time.textContent = fmt(audio.currentTime) + ' / ' + fmt(duration);
+    }
+
+    btn.addEventListener('click', function () {
+        if (audio.paused) {
+            audio.play().catch(function () {});
+        } else {
+            audio.pause();
+        }
+    });
+    audio.addEventListener('play', function () {
+        player.classList.add('is-playing');
+        btn.setAttribute('aria-label', '暂停');
+        update();
+    });
+    audio.addEventListener('pause', function () {
+        player.classList.remove('is-playing');
+        btn.setAttribute('aria-label', '播放');
+    });
+    audio.addEventListener('timeupdate', update);
+    audio.addEventListener('loadedmetadata', update);
+    audio.addEventListener('ended', function () {
+        player.classList.remove('is-playing');
+        fill.style.width = '0%';
+        time.textContent = '0:00 / 0:00';
+    });
+    if (bar) {
+        bar.addEventListener('click', function (e) {
+            var duration = audio.duration;
+            if (!duration) return;
+            var rect = bar.getBoundingClientRect();
+            audio.currentTime = ((e.clientX - rect.left) / rect.width) * duration;
+        });
+    }
+})();
+</script>
+
 <nav class="home-sections" aria-label="站点板块">
     <a class="section-card section-diary" href="{{ "diary/" | relURL }}">
         <span class="section-arrow" aria-hidden="true">↗</span>
@@ -48,7 +146,7 @@
         </span>
         <span class="section-kicker">03 / MUSIC</span>
         <span class="section-title">音乐</span>
-        <span class="section-desc">以后自己做的歌</span>
+        <span class="section-desc">收藏一些喜欢的歌</span>
     </a>
 </nav>
 {{- end -}}

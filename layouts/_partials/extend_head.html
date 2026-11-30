@@ -1,9 +1,30 @@
-{{- $bg := resources.Get "images/cyber-city.jpg" -}}
-{{- with $bg -}}
-  {{- $large := .Resize "2200x webp q72" -}}
-  {{- $small := .Resize "1100x webp q70" -}}
+{{- $key := "cyber" -}}
+{{- if .IsHome -}}
+  {{- $key = "cyber" -}}
+{{- else if eq .Section "diary" -}}
+  {{- $key = "beach" -}}
+{{- else if eq .Section "notes" -}}
+  {{- $key = "snow" -}}
+{{- else if eq .Section "music" -}}
+  {{- $key = "train" -}}
+{{- end -}}
+{{- $overlay := "linear-gradient(180deg, rgba(3, 6, 12, 0.22) 0%, rgba(3, 6, 12, 0.55) 45%, rgba(3, 6, 12, 0.86) 100%)" -}}
+{{- if eq $key "beach" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(10, 4, 18, 0.52) 0%, rgba(10, 4, 18, 0.7) 45%, rgba(5, 3, 10, 0.9) 100%)" -}}
+{{- else if eq $key "snow" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(6, 10, 20, 0.5) 0%, rgba(6, 10, 20, 0.68) 45%, rgba(4, 7, 14, 0.9) 100%)" -}}
+{{- else if eq $key "train" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(4, 4, 8, 0.4) 0%, rgba(4, 4, 8, 0.62) 45%, rgba(3, 3, 6, 0.88) 100%)" -}}
+{{- end -}}
+{{- $path := printf "images/bg-%s.jpg" $key -}}
+{{- with resources.Get $path -}}
+  {{- $large := .Resize "1920x webp q72" -}}
+  {{- $small := .Resize "960x webp q70" -}}
   <style>
-    :root { --bg-image: url('{{ $large.RelPermalink }}'); }
+    :root {
+      --bg-image: url('{{ $large.RelPermalink }}');
+      --bg-overlay: {{ $overlay | safeCSS }};
+    }
     @media (max-width: 768px) { :root { --bg-image: url('{{ $small.RelPermalink }}'); } }
   </style>
 {{- end -}}
