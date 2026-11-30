@@ -1,0 +1,40 @@
+baseURL = "https://cowboydxx.github.io/myblog/"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+title = "ArchD3m0ndxx"
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  description = "记录与分享"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowBreadCrumbs = true
+  ShowShareButtons = false
+  DateFormat = "2006年1月2日"
+
+  [params.homeInfoParams]
+    Title = "ArchD3m0ndxx"
+    Content = "记录编程、折腾和一些想法。"
+
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "tags"
+  name = "标签"
+  url = "/tags/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 30
