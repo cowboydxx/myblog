@@ -38,3 +38,10 @@ tracks:
 - 文件名用英文、数字、短横线。
 - 不填 `cover` 会显示默认的音符封面。
 - 想换首页播放的那首，调整 `tracks` 里的顺序即可，第一条就是首页播放器。
+- 每首歌的置顶评价默认是「好吧，我还没评价到这首歌」。想改的话，在对应歌曲下加：
+
+```yaml
+    review: "这首歌的想法……"
+```
+
+- 评论系统需要在 `static/js/comments-config.js` 填 Supabase 的 URL 和 anon key，见 `docs/comments-setup.md`。

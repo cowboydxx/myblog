@@ -1130,6 +1130,484 @@ body::after {
     color: var(--accent);
 }
 
+/* ---------- 评论系统 ---------- */
+.comments-app {
+    margin-top: 12px;
+}
+
+.cm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: var(--secondary);
+}
+
+.cm-count {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.cm-who strong {
+    color: var(--primary);
+}
+
+.cm-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--secondary);
+    font-size: 0.72rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.cm-link:hover {
+    color: var(--accent);
+}
+
+.cm-badge {
+    padding: 1px 6px;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--accent);
+}
+
+.cm-form {
+    margin-bottom: 16px;
+}
+
+.cm-textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(3, 6, 12, 0.6);
+    color: var(--content);
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.cm-textarea:focus {
+    border-color: rgba(0, 229, 255, 0.5);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.08);
+}
+
+.cm-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cm-reply-hint {
+    margin-right: auto;
+    font-size: 0.7rem;
+    color: var(--secondary);
+}
+
+.cm-msg {
+    min-height: 1em;
+    margin: 0.4rem 0 0;
+    font-size: 0.72rem;
+    color: var(--accent-2);
+}
+
+.cm-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.cm-btn-primary {
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--accent);
+}
+
+.cm-btn-primary:hover {
+    background: rgba(0, 229, 255, 0.18);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.cm-btn-ghost {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--secondary);
+}
+
+.cm-btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cm-login-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px dashed rgba(126, 160, 210, 0.28);
+    border-radius: 12px;
+    background: rgba(3, 6, 12, 0.5);
+}
+
+.cm-login-prompt p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.cm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cm-empty {
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.cm-loading {
+    padding: 10px 0;
+    font-size: 0.75rem;
+    color: var(--secondary);
+}
+
+.cm-error {
+    padding: 10px 0;
+    font-size: 0.75rem;
+    color: var(--accent-2);
+}
+
+.cm-item {
+    padding: 12px 0;
+    border-top: 1px solid rgba(126, 160, 210, 0.1);
+}
+
+.cm-item:first-child {
+    border-top: none;
+}
+
+.cm-item-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cm-avatar {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cm-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.cm-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.cm-name {
+    font-size: 0.78rem;
+    color: var(--primary);
+}
+
+.cm-time {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--secondary);
+    opacity: 0.7;
+}
+
+.cm-content {
+    margin: 6px 0 0 36px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--content);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.cm-actions {
+    display: flex;
+    gap: 12px;
+    margin: 4px 0 0 36px;
+}
+
+.cm-actions .cm-link {
+    font-size: 0.64rem;
+}
+
+.cm-children {
+    margin-left: 36px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(126, 160, 210, 0.14);
+}
+
+.cm-placeholder {
+    padding: 18px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+/* 评论弹窗 */
+html.cm-modal-open,
+html.cm-modal-open body {
+    overflow: hidden;
+}
+
+.cm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 4, 9, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cm-modal[hidden] {
+    display: none;
+}
+
+.cm-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #0a0f18;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+.cm-modal-title {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+}
+
+.cm-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: none;
+    background: none;
+    color: var(--secondary);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cm-modal-close:hover {
+    color: var(--primary);
+}
+
+.cm-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.cm-tab {
+    flex: 1;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.cm-tab.is-active {
+    border-color: rgba(0, 229, 255, 0.5);
+    background: rgba(0, 229, 255, 0.08);
+    color: var(--accent);
+}
+
+.cm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.cm-field span {
+    font-size: 0.7rem;
+    color: var(--secondary);
+}
+
+.cm-field input {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(3, 6, 12, 0.7);
+    color: var(--content);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.cm-field input:focus {
+    border-color: rgba(0, 229, 255, 0.5);
+    outline: none;
+}
+
+.cm-auth-form .cm-btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.cm-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 0.65rem;
+    color: var(--secondary);
+}
+
+.cm-divider::before,
+.cm-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.cm-hint {
+    margin: 10px 0 0;
+    font-size: 0.66rem;
+    line-height: 1.6;
+    color: var(--secondary);
+    opacity: 0.8;
+}
+
+.cm-rules-text {
+    font-size: 0.86rem;
+    line-height: 1.8;
+    color: var(--content);
+}
+
+.cm-rules-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.cm-rules-actions .cm-btn {
+    flex: 1;
+}
+
+/* 每首歌的置顶评价 */
+.music-entry {
+    display: block;
+}
+
+.track-review {
+    margin-top: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    background: rgba(3, 6, 12, 0.86);
+}
+
+.track-review-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.track-review-avatar {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.track-review-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.track-review-meta strong {
+    font-size: 0.8rem;
+    color: var(--primary);
+}
+
+.track-review-meta span {
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+.track-review-text {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--secondary);
+}
+
+.track-comments {
+    margin-top: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(8, 13, 21, 0.55);
+}
+
 /* ---------- 学习心得模块 ---------- */
 .notes-modules {
     display: grid;

@@ -1,30 +1,57 @@
-# 评论区设置（giscus）
+# 评论系统（Supabase）
 
-评论使用 [giscus](https://giscus.app/)，访客用 GitHub 账号登录后即可评论，数据存在仓库的 Discussions 里。
+评论用 Supabase：邮箱注册、可选 GitHub 登录/绑定、按歌曲分开的评论区、留言板。
 
-## 开通步骤
+## 1. 建项目
 
-1. **开启 Discussions**
-   打开 `https://github.com/cowboydxx/myblog/settings`，在 Features 里勾选 **Discussions**，点 **Set up discussions**。
+打开 `https://supabase.com`，注册并 **New project**，免费版够用。等数据库初始化完成。
 
-2. **安装 giscus App**
-   打开 `https://github.com/apps/giscus/installations/new`，选择 **Only select repositories**，勾选 `myblog`，点 Install。
+## 2. 建表
 
-3. **填分类 ID**
-   打开 `https://giscus.app/zh-CN`，填入仓库 `cowboydxx/myblog`，分类选 **Announcements**，页面会生成 `data-category-id`。
-   把那个值填到 `hugo.toml` 的：
+进入 **SQL Editor → New query**，把 `docs/supabase-comments.sql` 的内容整段粘贴进去，点 **Run**。
 
-   ```toml
-   [params.giscus]
-     categoryId = "..."
-   ```
+## 3. 登录方式
 
-4. 提交推送，评论区就会加载。
+- **邮箱注册**：Authentication → Providers → Email，默认开启。
+  - 想注册后直接评论：Authentication → Sign In / Providers → Email，关闭 **Confirm email**。
+  - 保留确认也可以，新用户注册后要去邮箱点确认链接。
+- **GitHub（可选）**：
+  1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
+     - Homepage URL：`https://cowboydxx.github.io/myblog/`
+     - Authorization callback URL：`https://<project-ref>.supabase.co/auth/v1/callback`
+  2. 把 Client ID / Client Secret 填到 Supabase → Authentication → Providers → GitHub，启用。
+- **回调地址**：Authentication → URL Configuration
+  - Site URL：`https://cowboydxx.github.io/myblog/`
+  - Redirect URLs 加上 `https://cowboydxx.github.io/myblog/**`
+  - 以后绑定 `is-a.dev` 域名，再把新域名加进去。
 
-在填好之前，文章页和留言板会显示「评论区正在接入 GitHub 登录」的占位提示。
+## 4. 填 key
+
+Project Settings → API：
+
+- **Project URL**，例如 `https://abcd.supabase.co`
+- **anon public** key
+
+填到 `static/js/comments-config.js`：
+
+```js
+window.COMMENTS_CONFIG = {
+  url: "https://abcd.supabase.co",
+  anonKey: "eyJ..."
+};
+```
+
+推送后，音乐页和留言板的评论区就会加载。
+
+## 5. 管理评论
+
+- Table Editor → `comments`：删除违规评论、修改内容。
+- Table Editor → `profiles`：查看注册用户和规则同意时间。
+- 普通用户只能改/删自己的评论，RLS 已经限制好。
 
 ## 说明
 
-- 评论会创建在仓库的 Discussions 里，不在网页数据库。
-- 访客必须登录 GitHub 才能评论，能有效挡掉大部分垃圾评论。
-- 分类建议用 **Announcements**（只有维护者能发帖，giscus 例外），可以防止别人直接开讨论刷屏。
+- `anon` key 是公开的，安全靠 RLS；**不要把 `service_role` key 放到前端**。
+- 评论只存纯文本，前端用 `textContent` 渲染，避免 XSS。
+- 新用户第一次发言前会弹规则确认，同意后记在浏览器 localStorage 和 `profiles.rules_accepted_at`。
+- 每首歌的评论区 key 是 `music:<文件路径>`，留言板是 `page:guestbook.md`。

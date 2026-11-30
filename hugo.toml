@@ -17,7 +17,6 @@ enableRobotsTXT = true
   mainSections = ["diary", "notes", "travel", "gaming"]
   defaultTheme = "dark"
   disableThemeToggle = true
-  comments = true
   ShowReadingTime = true
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
@@ -29,12 +28,6 @@ enableRobotsTXT = true
     Subtitle = "编程 · 音乐 · 生活"
     Content = "记录代码、音乐，和一路上的风景。"
     AlignSocialIconsTo = "center"
-
-  [params.giscus]
-    repo = "cowboydxx/myblog"
-    repoId = "R_kgDOWBDd5g"
-    category = "Announcements"
-    categoryId = ""
 
 [[params.socialIcons]]
   name = "github"

@@ -10,19 +10,34 @@
     {{- $tracks := hugo.Data.music.tracks -}}
     {{- if $tracks }}
         {{- range $i, $t := $tracks }}
-        <article class="music-track">
-            <div class="music-info">
-                {{- with $t.cover }}
-                <img class="music-cover" src="{{ . | relURL }}" alt="{{ $t.title }} 封面" loading="lazy">
-                {{- end }}
-                <span class="music-index">{{ printf "%02d" (add $i 1) }}</span>
-                <div>
-                    <h2 class="music-title">{{ $t.title }}</h2>
-                    {{- with $t.artist }}<p class="music-artist">{{ . }}</p>{{ end }}
-                    {{- with $t.note }}<p class="music-note">{{ . }}</p>{{ end }}
+        <article class="music-entry">
+            <div class="music-track">
+                <div class="music-info">
+                    {{- with $t.cover }}
+                    <img class="music-cover" src="{{ . | relURL }}" alt="{{ $t.title }} 封面" loading="lazy">
+                    {{- end }}
+                    <span class="music-index">{{ printf "%02d" (add $i 1) }}</span>
+                    <div>
+                        <h2 class="music-title">{{ $t.title }}</h2>
+                        {{- with $t.artist }}<p class="music-artist">{{ . }}</p>{{ end }}
+                        {{- with $t.note }}<p class="music-note">{{ . }}</p>{{ end }}
+                    </div>
                 </div>
+                <audio controls preload="none" src="{{ $t.file | relURL }}"></audio>
             </div>
-            <audio controls preload="none" src="{{ $t.file | relURL }}"></audio>
+
+            <div class="track-review">
+                <div class="track-review-head">
+                    <img class="track-review-avatar" src="{{ site.Params.profileImage | relURL }}" alt="大魔王dxx" loading="lazy">
+                    <div class="track-review-meta">
+                        <strong>大魔王dxx</strong>
+                        <span>我的评价 · 置顶</span>
+                    </div>
+                </div>
+                <p class="track-review-text">{{ default "好吧，我还没评价到这首歌" $t.review }}</p>
+            </div>
+
+            <div class="comments-app track-comments" data-page-key="music:{{ $t.file }}"></div>
         </article>
         {{- end }}
     {{- else }}
@@ -32,4 +47,5 @@
     </div>
     {{- end }}
 </section>
+{{- if $tracks }}{{ partial "comments_assets.html" . }}{{ end }}
 {{- end }}
