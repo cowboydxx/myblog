@@ -633,6 +633,185 @@ body::after {
     color: #fff;
 }
 
+/* ---------- 主页个人卡片 ---------- */
+.profile-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.profile-link {
+    --link-accent: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(8, 13, 21, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--link-accent);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+.profile-link-travel { --link-accent: #00e5ff; }
+.profile-link-gaming { --link-accent: #8b5cf6; }
+.profile-link-social { --link-accent: #ff2fb3; }
+
+.profile-link-icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--link-accent);
+    border-radius: 9px;
+    color: var(--link-accent);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-link-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.profile-link-text strong {
+    font-size: 0.88rem;
+    color: var(--primary);
+}
+
+.profile-link-text small {
+    font-size: 0.65rem;
+    color: var(--secondary);
+}
+
+.profile-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(8, 13, 21, 0.8);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.profile-banner {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1b2a4a, #ff9ecb);
+}
+
+.profile-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0) 50%, rgba(8, 13, 21, 0.82) 100%);
+}
+
+.profile-body {
+    position: relative;
+    padding: 0 1.5rem 1.8rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin-top: -58px;
+}
+
+.profile-avatar {
+    width: 112px;
+    height: 112px;
+    border: 3px solid #080d15;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--border), 0 0 36px rgba(0, 229, 255, 0.25);
+}
+
+.profile-name {
+    margin: 0.85rem 0 0;
+    font-size: clamp(1.9rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: transparent;
+    background: linear-gradient(100deg, #6ef3ff 0%, #8f9bff 45%, #ff6bd6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.2));
+}
+
+.profile-role {
+    margin: 0.4rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+}
+
+.profile-intro {
+    max-width: 620px;
+    margin: 1.4rem auto 0;
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: var(--secondary);
+}
+
+.profile-intro p {
+    margin: 0 0 0.55rem;
+}
+
+.profile-intro p:last-child {
+    margin-bottom: 0;
+}
+
+.profile-accent {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.profile-quote {
+    color: var(--primary);
+    font-style: italic;
+}
+
+.profile-footer {
+    margin-top: 1.2rem;
+}
+
+.profile-footer .social-icons a {
+    color: var(--secondary);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-footer .social-icons a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
 /* ---------- 首页播放器 ---------- */
 .home-player {
     position: relative;
@@ -1209,6 +1388,46 @@ body::after {
 
     .notes-modules {
         grid-template-columns: 1fr;
+    }
+
+    .profile-banner {
+        height: 190px;
+    }
+
+    .profile-avatar {
+        width: 92px;
+        height: 92px;
+    }
+
+    .profile-avatar-wrap {
+        margin-top: -48px;
+    }
+
+    .profile-body {
+        padding: 0 1.1rem 1.6rem;
+    }
+
+    .profile-intro {
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .profile-link {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .profile-link-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .profile-link-text small {
+        display: none;
+    }
+
+    .profile-link-text strong {
+        font-size: 0.78rem;
     }
 
     .section-card {

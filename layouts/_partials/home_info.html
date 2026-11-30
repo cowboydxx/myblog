@@ -1,24 +1,64 @@
-{{- with site.Params.homeInfoParams }}
-<article class="first-entry home-info">
-    {{- with site.Params.profileImage }}
-    <div class="home-avatar-wrap">
-        <img class="home-avatar" src="{{ . | relURL }}" alt="{{ site.Title }}" width="112" height="112" loading="eager" decoding="async">
-    </div>
-    {{- end }}
-    <header class="entry-header">
-        <h1 class="home-title">{{ .Title | markdownify }}</h1>
-        {{- with .Subtitle }}
-        <p class="home-subtitle">{{ . }}</p>
+{{- $banner := resources.Get "images/anime-summer-beach-wallpaper.png" -}}
+
+<nav class="profile-links" aria-label="更多栏目">
+    <a class="profile-link profile-link-travel" href="{{ "travel/" | relURL }}">
+        <span class="profile-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+        </span>
+        <span class="profile-link-text">
+            <strong>旅游日记</strong>
+            <small>去过的地方</small>
+        </span>
+    </a>
+
+    <a class="profile-link profile-link-gaming" href="{{ "gaming/" | relURL }}">
+        <span class="profile-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/></svg>
+        </span>
+        <span class="profile-link-text">
+            <strong>游戏心得</strong>
+            <small>玩过的游戏</small>
+        </span>
+    </a>
+
+    <a class="profile-link profile-link-social" href="{{ "social/" | relURL }}">
+        <span class="profile-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>
+        </span>
+        <span class="profile-link-text">
+            <strong>社交媒体</strong>
+            <small>找到我</small>
+        </span>
+    </a>
+</nav>
+
+<section class="profile-card">
+    <div class="profile-banner">
+        {{- with $banner }}
+        <picture>
+            <source media="(max-width: 768px)" srcset="{{ (.Resize "960x webp q78").RelPermalink }}">
+            <img src="{{ (.Resize "1600x webp q82").RelPermalink }}" alt="夏日海滩" width="1600" height="900" loading="eager" decoding="async">
+        </picture>
         {{- end }}
-    </header>
-    <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
     </div>
-    <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-    </footer>
-</article>
+    <div class="profile-body">
+        <div class="profile-avatar-wrap">
+            <img class="profile-avatar" src="{{ site.Params.profileImage | relURL }}" alt="大魔王dxx" width="112" height="112">
+        </div>
+        <h1 class="profile-name">大魔王dxx</h1>
+        <p class="profile-role">26级大学生</p>
+        <div class="profile-intro">
+            <p>现在在学 <span class="profile-accent">pwn</span><br>“哎呀，好难学啊”</p>
+            <p>喜欢钢琴、吉他、踢足球、打篮球（打篮球菜的一批）</p>
+            <p>爱打电动，爱旅游</p>
+            <p class="profile-quote">“星光荡开宇宙，本人闪耀其中”</p>
+            <p class="profile-quote">“没有完完全全不会被攻破的服务器，除非你把电脑砸了”</p>
+        </div>
+        <footer class="profile-footer">
+            {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        </footer>
+    </div>
+</section>
 
 {{- $tracks := hugo.Data.music.tracks -}}
 {{- $track := false -}}
@@ -49,7 +89,7 @@
                 <p class="player-title">{{ if $track }}{{ $track.title }}{{ else }}还没有歌曲{{ end }}</p>
                 <span class="player-time" id="home-player-time">0:00 / 0:00</span>
             </div>
-            <p class="player-artist">{{ if $track }}{{ $track.artist }}{{ else }}等你想好放什么{{ end }}</p>
+            <p class="player-artist">{{ if $track }}{{ $track.artist }}{{ else }}等你想好放哪首{{ end }}</p>
             <div class="player-progress" id="home-player-progress" role="progressbar" aria-label="播放进度">
                 <div class="player-progress-fill" id="home-player-fill"></div>
             </div>
@@ -149,4 +189,3 @@
         <span class="section-desc">收藏一些喜欢的歌</span>
     </a>
 </nav>
-{{- end -}}

@@ -14,7 +14,7 @@ enableRobotsTXT = true
 [params]
   description = "记录代码、音乐，和一路上的风景。"
   profileImage = "avatar.png"
-  mainSections = ["diary", "notes"]
+  mainSections = ["diary", "notes", "travel", "gaming"]
   defaultTheme = "dark"
   disableThemeToggle = true
   comments = true

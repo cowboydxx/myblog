@@ -1,7 +1,7 @@
 {{- $key := "cyber" -}}
 {{- if .IsHome -}}
   {{- $key = "cyber" -}}
-{{- else if eq .Section "diary" -}}
+{{- else if or (eq .Section "diary") (eq .Section "travel") -}}
   {{- $key = "beach" -}}
 {{- else if eq .Section "notes" -}}
   {{- $key = "snow" -}}
