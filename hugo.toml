@@ -14,7 +14,7 @@ enableRobotsTXT = true
 [params]
   description = "记录代码、音乐，和一路上的风景。"
   profileImage = "avatar.png"
-  mainSections = ["diary", "notes", "travel", "gaming"]
+  mainSections = ["diary", "daily", "notes", "ideas", "travel", "gaming"]
   defaultTheme = "dark"
   disableThemeToggle = true
   ShowReadingTime = true
@@ -44,10 +44,22 @@ enableRobotsTXT = true
   weight = 10
 
 [[menu.main]]
+  identifier = "daily"
+  name = "日常 PO"
+  url = "/daily/"
+  weight = 15
+
+[[menu.main]]
   identifier = "notes"
   name = "学习心得"
   url = "/notes/"
   weight = 20
+
+[[menu.main]]
+  identifier = "ideas"
+  name = "一些想写的事情"
+  url = "/ideas/"
+  weight = 25
 
 [[menu.main]]
   identifier = "music"
