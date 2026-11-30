@@ -73,3 +73,9 @@ enableRobotsTXT = true
   name = "自我介绍"
   url = "/about/"
   weight = 50
+
+[[menu.main]]
+  identifier = "ideal"
+  name = "关于理想"
+  url = "/ideal/"
+  weight = 60
