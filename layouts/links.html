@@ -1,0 +1,60 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="page-description md-content">{{ . }}</div>
+    {{- end }}
+</header>
+
+<section class="friend-section">
+    <h2 class="friend-heading">// 本站</h2>
+    <div class="friend-grid">
+        <a class="friend-card friend-card-self" href="{{ site.BaseURL }}">
+            <img class="friend-avatar" src="{{ site.Params.profileImage | relURL }}" alt="{{ site.Title }}" loading="lazy">
+            <div class="friend-body">
+                <h3 class="friend-name">{{ site.Title }}</h3>
+                <p class="friend-desc">{{ site.Params.description }}</p>
+                <span class="friend-url">{{ (urls.Parse site.BaseURL).Host }}</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section class="friend-section">
+    <h2 class="friend-heading">// 朋友们</h2>
+    {{- $friends := hugo.Data.friends.friends -}}
+    {{- if $friends }}
+    <div class="friend-grid">
+        {{- range $friends }}
+        {{- $f := . }}
+        <a class="friend-card" href="{{ $f.url }}" target="_blank" rel="noopener noreferrer">
+            {{- with $f.avatar }}
+            <img class="friend-avatar" src="{{ . }}" alt="{{ $f.name }}" loading="lazy">
+            {{- else }}
+            <span class="friend-avatar friend-avatar-fallback">友</span>
+            {{- end }}
+            <div class="friend-body">
+                <h3 class="friend-name">{{ $f.name }}</h3>
+                {{- with $f.description }}<p class="friend-desc">{{ . }}</p>{{ end }}
+            </div>
+        </a>
+        {{- end }}
+    </div>
+    {{- else }}
+    <div class="friend-empty">
+        <p>这里还空着，等你来当第一个朋友。</p>
+    </div>
+    {{- end }}
+</section>
+
+<section class="friend-apply">
+    <h2 class="friend-heading">// 交换友链</h2>
+    <p>把你的站点信息按下面的格式发给我，或者在 GitHub 开个 issue。</p>
+    <pre><code>- name: 你的站点
+  url: https://example.com
+  avatar: https://example.com/avatar.png
+  description: 一句话介绍</code></pre>
+    <p class="friend-apply-note">要求：内容原创、能正常访问、非商业站。</p>
+    <a class="friend-apply-btn" href="https://github.com/cowboydxx/myblog/issues/new" target="_blank" rel="noopener noreferrer">去 GitHub 留言 →</a>
+</section>
+{{- end }}

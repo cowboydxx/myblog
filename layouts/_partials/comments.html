@@ -1,0 +1,26 @@
+{{- $giscus := site.Params.giscus -}}
+<section class="comments" id="comments">
+    <h2 class="comments-title">// 评论</h2>
+    {{- if and $giscus $giscus.categoryId -}}
+    <script src="https://giscus.app/client.js"
+        data-repo="{{ $giscus.repo }}"
+        data-repo-id="{{ $giscus.repoId }}"
+        data-category="{{ $giscus.category }}"
+        data-category-id="{{ $giscus.categoryId }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="dark_dimmed"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+    </script>
+    {{- else -}}
+    <div class="comments-placeholder">
+        <p>评论区正在接入 GitHub 登录，稍后开放。</p>
+    </div>
+    {{- end -}}
+</section>

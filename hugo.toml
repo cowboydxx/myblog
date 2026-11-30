@@ -8,12 +8,16 @@ enableRobotsTXT = true
 [pagination]
   pagerSize = 10
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
   description = "记录代码、音乐，和一路上的风景。"
   profileImage = "avatar.png"
   mainSections = ["diary", "notes"]
   defaultTheme = "dark"
   disableThemeToggle = true
+  comments = true
   ShowReadingTime = true
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
@@ -25,6 +29,12 @@ enableRobotsTXT = true
     Subtitle = "编程 · 音乐 · 生活"
     Content = "记录代码、音乐，和一路上的风景。"
     AlignSocialIconsTo = "center"
+
+  [params.giscus]
+    repo = "cowboydxx/myblog"
+    repoId = "R_kgDOWBDd5g"
+    category = "Announcements"
+    categoryId = ""
 
 [[params.socialIcons]]
   name = "github"
@@ -53,7 +63,13 @@ enableRobotsTXT = true
   weight = 30
 
 [[menu.main]]
+  identifier = "links"
+  name = "友链"
+  url = "/links/"
+  weight = 40
+
+[[menu.main]]
   identifier = "about"
   name = "关于"
   url = "/about/"
-  weight = 40
+  weight = 50
