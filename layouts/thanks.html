@@ -8,11 +8,15 @@
 
 <section class="thanks-list">
     {{- range $i, $c := hugo.Data.thanks.credits }}
-    <div class="thanks-card">
+    <article class="thanks-card{{ if $c.avatar }} thanks-card-person{{ end }}">
         <span class="thanks-index">{{ printf "%02d" (add $i 1) }}</span>
-        <div>
+        {{- with $c.avatar }}
+        <img class="thanks-avatar" src="{{ . | relURL }}" alt="{{ $c.name }}" loading="lazy">
+        {{- end }}
+        <div class="thanks-body">
             <h2 class="thanks-name">{{ $c.name }}</h2>
             {{- with $c.role }}<p class="thanks-role">{{ . }}</p>{{ end }}
+            {{- with $c.bio }}<p class="thanks-bio">{{ . }}</p>{{ end }}
         </div>
     </article>
     {{- end }}

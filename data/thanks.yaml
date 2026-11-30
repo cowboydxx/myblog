@@ -1,4 +1,7 @@
-# 特别鸣谢的名单，按顺序显示。
 credits:
   - name: "opencodeGo"
     role: "协助本次开发"
+  - name: "wynn"
+    role: "原南宁三中五象校区电视台台长 · 秘密（Secret）乐队主唱"
+    avatar: "images/credits/wynn.jpg"
+    bio: "本站大部分音乐贡献者。感谢侯老师。"
