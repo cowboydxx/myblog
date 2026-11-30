@@ -1,0 +1,9 @@
+{{- $bg := resources.Get "images/cyber-city.jpg" -}}
+{{- with $bg -}}
+  {{- $large := .Resize "2200x webp q72" -}}
+  {{- $small := .Resize "1100x webp q70" -}}
+  <style>
+    :root { --bg-image: url('{{ $large.RelPermalink }}'); }
+    @media (max-width: 768px) { :root { --bg-image: url('{{ $small.RelPermalink }}'); } }
+  </style>
+{{- end -}}

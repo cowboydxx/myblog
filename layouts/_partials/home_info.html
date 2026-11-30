@@ -17,7 +17,38 @@
     </div>
     <footer class="entry-footer">
         {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-        <div class="home-scroll-hint">最新文章 ↓</div>
     </footer>
 </article>
+
+<nav class="home-sections" aria-label="站点板块">
+    <a class="section-card section-diary" href="{{ "diary/" | relURL }}">
+        <span class="section-arrow" aria-hidden="true">↗</span>
+        <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </span>
+        <span class="section-kicker">01 / DIARY</span>
+        <span class="section-title">日记</span>
+        <span class="section-desc">日常碎片与随手记录</span>
+    </a>
+
+    <a class="section-card section-notes" href="{{ "notes/" | relURL }}">
+        <span class="section-arrow" aria-hidden="true">↗</span>
+        <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="section-kicker">02 / NOTES</span>
+        <span class="section-title">学习心得</span>
+        <span class="section-desc">技术笔记与踩坑记录</span>
+    </a>
+
+    <a class="section-card section-music" href="{{ "music/" | relURL }}">
+        <span class="section-arrow" aria-hidden="true">↗</span>
+        <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </span>
+        <span class="section-kicker">03 / MUSIC</span>
+        <span class="section-title">音乐</span>
+        <span class="section-desc">以后自己做的歌</span>
+    </a>
+</nav>
 {{- end -}}

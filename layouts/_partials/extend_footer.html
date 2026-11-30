@@ -1,0 +1,54 @@
+<div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-panel">
+        <p class="welcome-kicker">// WELCOME TO JF</p>
+        <h2 class="welcome-title" id="welcome-title">哎呦，不错哦</h2>
+        <p class="welcome-sub">来了就是朋友了</p>
+        <button class="welcome-btn" id="welcome-enter" type="button">进入站点 <span aria-hidden="true">→</span></button>
+    </div>
+</div>
+<script>
+(function () {
+    var overlay = document.getElementById('welcome-overlay');
+    if (!overlay) return;
+    if (new URLSearchParams(window.location.search).has('nowelcome')) {
+        overlay.parentNode.removeChild(overlay);
+        return;
+    }
+    var key = 'jf-welcome-seen';
+    var root = document.documentElement;
+
+    try {
+        if (sessionStorage.getItem(key)) {
+            overlay.parentNode.removeChild(overlay);
+            return;
+        }
+        sessionStorage.setItem(key, '1');
+    } catch (e) {}
+
+    root.classList.add('welcome-lock');
+    requestAnimationFrame(function () {
+        overlay.classList.add('is-active');
+        var btn = document.getElementById('welcome-enter');
+        if (btn) btn.focus({ preventScroll: true });
+    });
+
+    var closed = false;
+    function close() {
+        if (closed) return;
+        closed = true;
+        overlay.classList.add('is-leaving');
+        root.classList.remove('welcome-lock');
+        window.setTimeout(function () {
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        }, 650);
+    }
+
+    document.getElementById('welcome-enter').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Enter') close();
+    });
+})();
+</script>

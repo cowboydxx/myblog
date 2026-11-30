@@ -1,0 +1,24 @@
+# 疾风亦有归途
+
+个人博客，使用 Hugo + PaperMod。
+
+## 结构
+
+- 日记：`content/diary/`
+- 学习心得：`content/notes/`
+- 音乐：`content/music/` + `data/music.yaml`
+- 背景图：`assets/images/cyber-city.jpg`（来自 Unsplash，免费授权）
+
+## 本地预览
+
+```bash
+hugo server
+```
+
+打开 http://localhost:1313/myblog/
+
+## 发布
+
+推送到 `main` 分支，GitHub Actions 自动构建并发布到 GitHub Pages。
+
+音乐上传说明见 `docs/music-upload.md`。

@@ -1,7 +1,7 @@
 baseURL = "https://cowboydxx.github.io/myblog/"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
-title = "ArchD3m0ndxx"
+title = "疾风亦有归途"
 theme = "PaperMod"
 enableRobotsTXT = true
 
@@ -9,10 +9,11 @@ enableRobotsTXT = true
   pagerSize = 10
 
 [params]
-  description = "编程 · CTF · 折腾"
+  description = "记录代码、音乐，和一路上的风景。"
   profileImage = "avatar.png"
-  mainSections = ["posts"]
-  defaultTheme = "auto"
+  mainSections = ["diary", "notes"]
+  defaultTheme = "dark"
+  disableThemeToggle = true
   ShowReadingTime = true
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
@@ -20,9 +21,9 @@ enableRobotsTXT = true
   DateFormat = "2006年1月2日"
 
   [params.homeInfoParams]
-    Title = "ArchD3m0ndxx"
-    Subtitle = "编程 · CTF · 折腾"
-    Content = "记录学习、比赛和一些想法。"
+    Title = "疾风亦有归途"
+    Subtitle = "编程 · 音乐 · 生活"
+    Content = "记录代码、音乐，和一路上的风景。"
     AlignSocialIconsTo = "center"
 
 [[params.socialIcons]]
@@ -34,19 +35,25 @@ enableRobotsTXT = true
   url = "index.xml"
 
 [[menu.main]]
-  identifier = "posts"
-  name = "文章"
-  url = "/posts/"
+  identifier = "diary"
+  name = "日记"
+  url = "/diary/"
   weight = 10
 
 [[menu.main]]
-  identifier = "tags"
-  name = "标签"
-  url = "/tags/"
+  identifier = "notes"
+  name = "学习心得"
+  url = "/notes/"
   weight = 20
+
+[[menu.main]]
+  identifier = "music"
+  name = "音乐"
+  url = "/music/"
+  weight = 30
 
 [[menu.main]]
   identifier = "about"
   name = "关于"
   url = "/about/"
-  weight = 30
+  weight = 40

@@ -21,7 +21,7 @@ summary: "记录这次从零搭博客的过程，以及踩过的坑。"
 新建文章：
 
 ```bash
-hugo new content posts/my-post.md
+hugo new content notes/my-post.md
 ```
 
 本地预览：

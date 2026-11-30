@@ -1,0 +1,10 @@
+# 上传音乐后，在 tracks 下面加一条记录。
+# 文件放在 static/music/ 目录里，文件名用英文。
+#
+# tracks:
+#   - title: "第一首歌"
+#     artist: "疾风亦有归途"
+#     file: "music/first-song.mp3"
+#     note: "2026-12-01"
+
+tracks: []
