@@ -1,0 +1,136 @@
+/* =========================================================
+   首页 Hero
+   ========================================================= */
+.home-info {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: clamp(2rem, 6vw, 3rem) 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background:
+        radial-gradient(640px 260px at 50% -30%, rgba(56, 189, 248, 0.16), transparent 70%),
+        var(--entry);
+}
+
+[data-theme="dark"] .home-info {
+    background:
+        radial-gradient(640px 300px at 50% -30%, rgba(99, 102, 241, 0.24), transparent 70%),
+        var(--entry);
+}
+
+.home-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+}
+
+.home-avatar {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--theme);
+    box-shadow:
+        0 0 0 1px var(--border),
+        0 12px 32px rgba(0, 0, 0, 0.14),
+        0 0 44px rgba(56, 189, 248, 0.18);
+}
+
+.first-entry.home-info .entry-header h1.home-title {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: linear-gradient(120deg, #0284c7 0%, #4f46e5 55%, #9333ea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="dark"] .first-entry.home-info .entry-header h1.home-title {
+    background: linear-gradient(120deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.home-subtitle {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    color: var(--secondary);
+}
+
+.home-info .entry-content {
+    margin-top: 0.9rem;
+    color: var(--secondary);
+}
+
+.home-info .entry-content p {
+    margin: 0;
+}
+
+.home-info .entry-footer {
+    margin-top: 1rem;
+}
+
+.home-info .social-icons a {
+    color: var(--secondary);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.home-info .social-icons a:hover {
+    color: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+.home-scroll-hint {
+    margin-top: 1.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--secondary);
+    opacity: 0.75;
+}
+
+/* =========================================================
+   文章卡片
+   ========================================================= */
+.post-entry {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="dark"] .post-entry:hover,
+[data-theme="dark"] .post-entry:focus-within {
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.post-entry .entry-header h2 {
+    letter-spacing: -0.02em;
+}
+
+::selection {
+    background: rgba(56, 189, 248, 0.28);
+}
+
+@media (max-width: 480px) {
+    .home-info {
+        padding: 2rem 1rem;
+        border-radius: 14px;
+    }
+
+    .home-avatar {
+        width: 92px;
+        height: 92px;
+    }
+}

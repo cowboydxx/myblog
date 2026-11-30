@@ -1,0 +1,23 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    {{- with site.Params.profileImage }}
+    <div class="home-avatar-wrap">
+        <img class="home-avatar" src="{{ . | relURL }}" alt="{{ site.Title }}" width="112" height="112" loading="eager" decoding="async">
+    </div>
+    {{- end }}
+    <header class="entry-header">
+        <h1 class="home-title">{{ .Title | markdownify }}</h1>
+        {{- with .Subtitle }}
+        <p class="home-subtitle">{{ . }}</p>
+        {{- end }}
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        <div class="home-scroll-hint">最新文章 ↓</div>
+    </footer>
+</article>
+{{- end -}}

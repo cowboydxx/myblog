@@ -9,7 +9,9 @@ enableRobotsTXT = true
   pagerSize = 10
 
 [params]
-  description = "记录与分享"
+  description = "编程 · CTF · 折腾"
+  profileImage = "avatar.png"
+  mainSections = ["posts"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowCodeCopyButtons = true
@@ -19,7 +21,17 @@ enableRobotsTXT = true
 
   [params.homeInfoParams]
     Title = "ArchD3m0ndxx"
-    Content = "记录编程、折腾和一些想法。"
+    Subtitle = "编程 · CTF · 折腾"
+    Content = "记录学习、比赛和一些想法。"
+    AlignSocialIconsTo = "center"
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/cowboydxx"
+
+[[params.socialIcons]]
+  name = "rss"
+  url = "index.xml"
 
 [[menu.main]]
   identifier = "posts"
