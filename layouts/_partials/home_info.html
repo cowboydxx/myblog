@@ -158,6 +158,31 @@
 })();
 </script>
 
+{{- $photos := hugo.Data.festival.photos -}}
+{{- if $photos }}
+<section class="home-festival">
+    <div class="festival-head">
+        <span class="festival-kicker">// FESTIVAL</span>
+        <span class="festival-note">一些现场</span>
+    </div>
+    <div class="festival-gallery">
+        {{- range $photos }}
+        {{- $p := . }}
+        {{- with resources.Get $p.image }}
+        {{- $img := .Resize "1200x webp q80" }}
+        <figure class="festival-item">
+            <img src="{{ $img.RelPermalink }}" alt="{{ $p.title }}" loading="lazy" decoding="async">
+            <figcaption class="festival-caption">
+                <strong>{{ $p.title }}</strong>
+                <span>{{ $p.caption }}</span>
+            </figcaption>
+        </figure>
+        {{- end }}
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
 <nav class="home-sections" aria-label="站点板块">
     <a class="section-card section-diary" href="{{ "diary/" | relURL }}">
         <span class="section-arrow" aria-hidden="true">↗</span>

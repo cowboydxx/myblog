@@ -419,6 +419,16 @@ body::after {
     color: var(--accent);
 }
 
+.sakura {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
 /* ---------- 欢迎页 ---------- */
 .welcome-overlay {
     position: fixed;
@@ -431,12 +441,12 @@ body::after {
     visibility: hidden;
     opacity: 0;
     background-image:
-        linear-gradient(180deg, rgba(2, 4, 9, 0.74), rgba(2, 4, 9, 0.9)),
+        linear-gradient(180deg, rgba(2, 4, 9, 0.86), rgba(2, 4, 9, 0.95)),
         var(--bg-image, none);
     background-size: cover;
     background-position: center;
-    backdrop-filter: blur(10px) saturate(120%);
-    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
     transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
@@ -1128,6 +1138,86 @@ body::after {
 
 .thanks-assets a:hover {
     color: var(--accent);
+}
+
+/* ---------- 电音节现场 ---------- */
+.home-festival {
+    margin-top: 18px;
+}
+
+.festival-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.festival-kicker {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+}
+
+.festival-note {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--secondary);
+    opacity: 0.7;
+}
+
+.festival-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.festival-item {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #05070d;
+}
+
+.festival-item:first-child {
+    grid-column: 1 / -1;
+}
+
+.festival-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.festival-item:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+.festival-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 26px 16px 14px;
+    background: linear-gradient(180deg, transparent, rgba(3, 6, 12, 0.9));
+}
+
+.festival-caption strong {
+    font-size: 0.82rem;
+    color: #fff;
+}
+
+.festival-caption span {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--secondary);
 }
 
 /* ---------- 评论系统 ---------- */
