@@ -4,8 +4,6 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
-  schedule:
-    - cron: "17 3 * * *"
 
 permissions:
   contents: read
@@ -24,51 +22,6 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-
-      - name: Refresh Alan Walker feed
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json
-          import urllib.request
-          import xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
-
-          path = "data/alanwalker.json"
-          try:
-              req = urllib.request.Request(
-                  "https://www.youtube.com/feeds/videos.xml?channel_id=UCJrOtniJ0-NWz37R30urifQ",
-                  headers={"User-Agent": "Mozilla/5.0"},
-              )
-              with urllib.request.urlopen(req, timeout=30) as res:
-                  root = ET.fromstring(res.read())
-              ns = {
-                  "a": "http://www.w3.org/2005/Atom",
-                  "media": "http://search.yahoo.com/mrss/",
-              }
-              videos = []
-              for entry in root.findall("a:entry", ns)[:4]:
-                  link = entry.find("a:link[@rel='alternate']", ns)
-                  thumb = entry.find("media:group/media:thumbnail", ns)
-                  videos.append({
-                      "title": entry.findtext("a:title", "", ns),
-                      "url": link.get("href") if link is not None else "",
-                      "published": entry.findtext("a:published", "", ns),
-                      "thumbnail": thumb.get("url") if thumb is not None else "",
-                  })
-              if videos:
-                  payload = {
-                      "updated": datetime.now(timezone.utc).isoformat(),
-                      "videos": videos,
-                  }
-                  with open(path, "w", encoding="utf-8") as f:
-                      json.dump(payload, f, ensure_ascii=False, indent=2)
-                  print(f"Updated {path} with {len(videos)} videos")
-              else:
-                  print("No videos returned; keeping existing feed data")
-          except Exception as exc:
-              print(f"Feed refresh skipped: {exc}")
-          PY
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

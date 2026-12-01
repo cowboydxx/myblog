@@ -206,31 +206,6 @@
 </section>
 <script src="{{ "js/espn-news.js" | relURL }}" defer></script>
 
-{{- with hugo.Data.alanwalker.videos }}
-<section class="home-news home-walker" id="home-walker">
-    <div class="festival-head">
-        <span class="festival-kicker">// ALAN WALKER</span>
-        <a class="festival-note" href="https://www.youtube.com/channel/UCJrOtniJ0-NWz37R30urifQ" target="_blank" rel="noopener noreferrer">官方频道 · YouTube</a>
-    </div>
-    <div class="walker-grid">
-        {{- range first 4 . }}
-        <a class="walker-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-            <span class="walker-thumb">
-                {{- with .thumbnail }}
-                <img src="{{ . }}" alt="" width="480" height="270" loading="lazy" decoding="async">
-                {{- end }}
-            </span>
-            <span class="walker-body">
-                <span class="walker-title">{{ .title }}</span>
-                <span class="walker-date">{{ dateFormat "01/02" .published }}</span>
-            </span>
-        </a>
-        {{- end }}
-    </div>
-    <p class="walker-credit">搬运自 Alan Walker 官方频道，版权归原作者所有。</p>
-</section>
-{{- end }}
-
 <nav class="home-sections" aria-label="站点板块">
     <a class="section-card section-diary" href="{{ "diary/" | relURL }}">
         <span class="section-arrow" aria-hidden="true">↗</span>
