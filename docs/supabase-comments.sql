@@ -75,7 +75,15 @@ drop policy if exists "users can delete their own comments" on public.comments;
 create policy "users can delete their own comments" on public.comments
   for delete using (auth.uid() = user_id or public.is_admin());
 
--- 5. 注册时自动建 profile
+-- 5. 表级权限（RLS 之外还需要这些 GRANT）
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to anon, authenticated;
+grant select on public.comments to anon, authenticated;
+grant insert on public.comments to authenticated;
+grant update, delete on public.comments to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
+-- 6. 注册时自动建 profile
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -97,7 +105,7 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- 6. 管理员：先在 Authentication → Users 创建账号，再执行：
+-- 7. 管理员：先在 Authentication → Users 创建账号，再执行：
 -- update public.profiles
 -- set is_admin = true
 -- where id = (select id from auth.users where email = '1537803915@qq.com');
