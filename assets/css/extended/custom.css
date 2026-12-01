@@ -1225,6 +1225,64 @@ body::after {
     color: var(--secondary);
 }
 
+/* ---------- ESPN 实时足球 ---------- */
+.home-news {
+    margin-top: 18px;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.news-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(8, 13, 21, 0.6);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.news-item:hover {
+    border-color: rgba(0, 229, 255, 0.4);
+    transform: translateX(2px);
+}
+
+.news-time {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--accent);
+}
+
+.news-title {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--primary);
+}
+
+.news-source {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: var(--secondary);
+    opacity: 0.6;
+}
+
+.news-loading,
+.news-error {
+    padding: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--secondary);
+}
+
 /* ---------- 评论系统 ---------- */
 .comments-app {
     margin-top: 12px;
@@ -2038,6 +2096,10 @@ html.cm-modal-open body {
 
     .profile-link-text strong {
         font-size: 0.78rem;
+    }
+
+    .news-source {
+        display: none;
     }
 
     .section-card {
