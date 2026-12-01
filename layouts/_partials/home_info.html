@@ -216,7 +216,11 @@
                     <span class="news-time">{{ dateFormat "01/02" .published }}</span>
                     <span class="news-source">ESPN</span>
                 </div>
+                {{- if .url }}
+                <a class="news-title" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .headline }}</a>
+                {{- else }}
                 <h3 class="news-title">{{ .headline }}</h3>
+                {{- end }}
                 {{- with .description }}<p class="news-desc">{{ . }}</p>{{ end }}
             </div>
         </article>
@@ -224,6 +228,7 @@
     </div>
     <p class="news-credit">来源：ESPN · 仅作个人收藏展示</p>
 </section>
+<script src="{{ "js/espn-live.js" | relURL }}" defer></script>
 {{- end }}
 
 <nav class="home-sections" aria-label="站点板块">

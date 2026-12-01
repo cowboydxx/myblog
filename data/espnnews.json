@@ -1,29 +1,33 @@
 {
-  "updated": "2026-12-01T08:22:30.215464+00:00",
+  "updated": "2026-12-01T08:46:03.023345+00:00",
   "items": [
     {
       "headline": "Will Man United get relegated? What the data and history tell us",
       "description": "Let's crunch the numbers on Man United's season to see if relegation out of the Premier League is likely as it feels.",
       "published": "2026-12-01T08:12:57Z",
-      "image": "images/espn/32e4b038a875.jpg"
+      "image": "images/espn/32e4b038a875.jpg",
+      "url": "https://www.espn.com/soccer/story/_/id/50647284/man-united-relegation-odds-data-analysis-premier-league-metrics"
     },
     {
       "headline": "From Pascal Gross to Rio Ngumoha, Ian Darke's 10 Premier League breakouts",
       "description": "We're obsessed with bonafide superstars in world soccer, but Ian Darke has picked out 10 breakout players in the Premier League this season who deserve more of your attention.",
       "published": "2026-12-01T08:12:32Z",
-      "image": "images/espn/7f9bb72f9c0a.jpg"
+      "image": "images/espn/7f9bb72f9c0a.jpg",
+      "url": "https://www.espn.com/soccer/story/_/id/50644408/premier-league-breakout-players-ian-darke"
     },
     {
       "headline": "January transfer window preview: What do Europe's big clubs need?",
       "description": "The winter transfer window is set to open across Europe in January, so what are the top clubs planning? Who comes in? Who will go?",
       "published": "2026-12-01T08:10:40Z",
-      "image": "images/espn/7fab9e1f5c74.jpg"
+      "image": "images/espn/7fab9e1f5c74.jpg",
+      "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona"
     },
     {
       "headline": "Leboeuf: A Man City win would have meant more than just three points",
       "description": "Frank Leboeuf believes Manchester City's 2-2 draw with Arsenal was a missed opportunity to gain valuable momentum in the Premier League title race.",
       "published": "2026-12-01T00:02:52Z",
-      "image": "images/espn/7b5962968c1b.jpg"
+      "image": "images/espn/7b5962968c1b.jpg",
+      "url": "https://www.espn.com/video/clip/_/id/50648647/man-city-win-meant-more-just-three-points"
     }
   ]
 }

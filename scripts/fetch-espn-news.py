@@ -54,12 +54,17 @@ def main():
                 if target.exists() and target.stat().st_size > 0:
                     image_path = f"images/espn/{image_name}"
 
+            links = article.get("links") or {}
+            web = links.get("web") or {}
+            url = web.get("href") or (web.get("self") or {}).get("href") or ""
+
             items.append(
                 {
                     "headline": article.get("headline") or "Untitled",
                     "description": article.get("description") or "",
                     "published": article.get("published") or "",
                     "image": image_path,
+                    "url": url,
                 }
             )
 
