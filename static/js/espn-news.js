@@ -57,6 +57,17 @@
             item.target = '_blank';
             item.rel = 'noopener noreferrer';
 
+            var image = a.images && a.images[0] && a.images[0].url;
+            if (image) {
+                var thumb = document.createElement('img');
+                thumb.className = 'news-thumb';
+                thumb.src = image;
+                thumb.alt = '';
+                thumb.loading = 'lazy';
+                thumb.onerror = function () { this.style.display = 'none'; };
+                item.appendChild(thumb);
+            }
+
             var time = document.createElement('span');
             time.className = 'news-time';
             time.textContent = fmt(a.published);

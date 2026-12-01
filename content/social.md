@@ -8,5 +8,4 @@ comments: false
 ## 找到我
 
 - [GitHub](https://github.com/cowboydxx)
-- [抖音](https://www.douyin.com/search/38955275919)（抖音号：38955275919）
-- [Alan Walker 官网](https://alanwalker.com/)
+- [抖音](https://www.douyin.com/user/MS4wLjABAAAAvUQ2lCjWJliyx0utDaV_wwjdRMn55TFFzUQFT5Sm0DaHv-q5D1OtOpNS2phNEbt9)（双剑斩除邪恶 · 抖音号：38955275919）

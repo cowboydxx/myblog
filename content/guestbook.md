@@ -2,10 +2,6 @@
 title: "留言板"
 date: 2026-11-30T09:00:00+08:00
 draft: false
-comments: true
-summary: "有什么想说的，注册或登录后留个言。"
+layout: "guestbook"
+description: "想说点什么就写下来。"
 ---
-
-有什么想说的，注册或登录后留个言吧。第一次发言前会先弹一个规定。
-
-广告、引战和无关内容会删。

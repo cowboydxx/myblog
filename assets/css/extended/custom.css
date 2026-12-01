@@ -1145,6 +1145,131 @@ body::after {
     color: var(--accent);
 }
 
+/* ---------- 留言入口 ---------- */
+.home-guestbook {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background:
+        linear-gradient(120deg, rgba(0, 229, 255, 0.08), rgba(255, 47, 179, 0.05)),
+        rgba(8, 13, 21, 0.72);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-guestbook:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 229, 255, 0.45);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 28px rgba(0, 229, 255, 0.1);
+}
+
+.guestbook-icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 12px;
+    color: var(--accent);
+    background: rgba(0, 229, 255, 0.06);
+}
+
+.guestbook-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.guestbook-kicker {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+}
+
+.home-guestbook strong {
+    font-size: 1.05rem;
+    color: var(--primary);
+}
+
+.guestbook-desc {
+    font-size: 0.78rem;
+    color: var(--secondary);
+}
+
+.guestbook-arrow {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.guestbook-header {
+    text-align: center;
+}
+
+.guestbook-header .guestbook-kicker {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+}
+
+.guestbook-header .page-title {
+    margin: 0 0 0.5rem;
+}
+
+.guestbook-header .page-description {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.guestbook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1.2rem;
+}
+
+.guestbook-enter {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    border-radius: 999px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    background: rgba(0, 229, 255, 0.08);
+    transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.guestbook-enter:hover {
+    background: rgba(0, 229, 255, 0.16);
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.2);
+}
+
+.guestbook-enter-ghost {
+    border-color: var(--border);
+    color: var(--secondary);
+    background: rgba(8, 13, 21, 0.6);
+}
+
+.guestbook-enter-ghost:hover {
+    border-color: rgba(0, 229, 255, 0.35);
+    color: var(--accent);
+    box-shadow: none;
+}
+
 /* ---------- 电音节现场 ---------- */
 .home-festival {
     margin-top: 18px;
@@ -1238,7 +1363,7 @@ body::after {
 
 .news-item {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 10px;
     padding: 10px 12px;
     border: 1px solid var(--border);
@@ -1246,6 +1371,15 @@ body::after {
     background: rgba(8, 13, 21, 0.6);
     text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.news-thumb {
+    flex-shrink: 0;
+    width: 64px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    object-fit: cover;
 }
 
 .news-item:hover {
@@ -1261,6 +1395,7 @@ body::after {
 }
 
 .news-title {
+    flex: 1;
     font-size: 0.82rem;
     line-height: 1.5;
     color: var(--primary);
@@ -1283,7 +1418,108 @@ body::after {
     color: var(--secondary);
 }
 
+/* ---------- Alan Walker 官方动态 ---------- */
+.home-walker {
+    margin-top: 24px;
+}
+
+.home-walker .festival-kicker {
+    color: var(--accent-2);
+}
+
+.home-walker .festival-note {
+    text-decoration: none;
+}
+
+.home-walker .festival-note:hover {
+    color: var(--accent-2);
+}
+
+.walker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.walker-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(8, 13, 21, 0.6);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.walker-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 47, 179, 0.45);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 47, 179, 0.1);
+}
+
+.walker-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.walker-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.walker-card:hover .walker-thumb img {
+    transform: scale(1.04);
+}
+
+.walker-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.walker-title {
+    flex: 1;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--primary);
+}
+
+.walker-date {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--accent-2);
+}
+
+.walker-credit {
+    margin: 10px 0 0;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    color: var(--secondary);
+    opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+    .walker-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---------- 评论系统 ---------- */
+.comments,
+.comments-app,
+.cm-list {
+    scroll-margin-top: 90px;
+}
+
 .comments-app {
     margin-top: 12px;
 }

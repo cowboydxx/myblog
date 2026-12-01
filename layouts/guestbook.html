@@ -1,0 +1,40 @@
+{{- define "main" }}
+<header class="page-header guestbook-header">
+    <span class="guestbook-kicker">// GUESTBOOK</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-description">{{ .Description | default "想说点什么就写下来。" }}</p>
+    <div class="guestbook-actions">
+        <a class="guestbook-enter" href="#comments">写留言</a>
+        <a class="guestbook-enter guestbook-enter-ghost guestbook-browse" href="#comments">浏览留言 ↓</a>
+    </div>
+</header>
+
+{{ partial "comments.html" . }}
+
+<script>
+(function () {
+    var browse = document.querySelector('.guestbook-browse');
+    if (!browse) return;
+    browse.addEventListener('click', function (e) {
+        e.preventDefault();
+        var list = document.querySelector('.cm-list');
+        if (list) {
+            list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        var tries = 0;
+        var timer = setInterval(function () {
+            list = document.querySelector('.cm-list');
+            if (list) {
+                clearInterval(timer);
+                list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (++tries > 25) {
+                clearInterval(timer);
+                var section = document.getElementById('comments');
+                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }, 200);
+    });
+})();
+</script>
+{{- end }}
