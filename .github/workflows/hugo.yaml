@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
 
 permissions:
   contents: read
@@ -22,6 +24,9 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+
+      - name: Refresh ESPN news
+        run: python3 scripts/fetch-espn-news.py
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

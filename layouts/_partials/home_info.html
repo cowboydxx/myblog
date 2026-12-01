@@ -195,16 +195,36 @@
 </section>
 {{- end }}
 
+{{- with hugo.Data.espnnews.items }}
 <section class="home-news" id="home-news">
     <div class="festival-head">
         <span class="festival-kicker">// LIVE FOOTBALL</span>
         <span class="festival-note">ESPN · Premier League</span>
     </div>
     <div class="news-list" id="espn-news">
-        <div class="news-loading">加载中…</div>
+        {{- range first 4 . }}
+        <article class="news-item">
+            {{- with .image }}
+            {{- with resources.Get . }}
+            {{- $thumb := .Resize "96x54 webp q80" }}
+            {{- $thumb2x := .Resize "192x108 webp q80" }}
+            <img class="news-thumb" src="{{ $thumb.RelPermalink }}" srcset="{{ $thumb.RelPermalink }} 1x, {{ $thumb2x.RelPermalink }} 2x" width="96" height="54" alt="" loading="lazy" decoding="async">
+            {{- end }}
+            {{- end }}
+            <div class="news-body">
+                <div class="news-meta">
+                    <span class="news-time">{{ dateFormat "01/02" .published }}</span>
+                    <span class="news-source">ESPN</span>
+                </div>
+                <h3 class="news-title">{{ .headline }}</h3>
+                {{- with .description }}<p class="news-desc">{{ . }}</p>{{ end }}
+            </div>
+        </article>
+        {{- end }}
     </div>
+    <p class="news-credit">来源：ESPN · 仅作个人收藏展示</p>
 </section>
-<script src="{{ "js/espn-news.js" | relURL }}" defer></script>
+{{- end }}
 
 <nav class="home-sections" aria-label="站点板块">
     <a class="section-card section-diary" href="{{ "diary/" | relURL }}">
