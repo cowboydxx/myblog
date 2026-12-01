@@ -14,7 +14,7 @@ enableRobotsTXT = true
 [params]
   description = "记录代码、音乐，和一路上的风景。"
   profileImage = "avatar.png"
-  mainSections = ["diary", "daily", "notes", "ideas", "travel", "gaming"]
+  mainSections = ["diary", "daily", "notes", "ideas", "travel", "gaming", "my-music"]
   defaultTheme = "dark"
   disableThemeToggle = true
   ShowReadingTime = true
@@ -66,6 +66,12 @@ enableRobotsTXT = true
   name = "音乐"
   url = "/music/"
   weight = 30
+
+[[menu.main]]
+  identifier = "my-music"
+  name = "我的音乐"
+  url = "/my-music/"
+  weight = 35
 
 [[menu.main]]
   identifier = "links"
