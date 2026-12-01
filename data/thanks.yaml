@@ -1,7 +1,12 @@
 credits:
+  - name: "@h"
+    avatar: "images/credits/gecunhui.jpg"
+    bio: |-
+      给我提了建议：想要被放在第一个
+      “助力每一个梦想”
   - name: "opencodeGo"
     role: "协助本次开发"
-  - name: "wynn"
+  - name: "@wynn"
     role: "原南宁三中五象校区电视台台长 · 秘密（Secret）乐队主唱"
     avatar: "images/credits/wynn.jpg"
     bio: "本站大部分音乐贡献者。感谢侯老师。"

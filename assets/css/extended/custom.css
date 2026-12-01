@@ -1052,9 +1052,9 @@ body::after {
 
 .thanks-card {
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 18px 20px;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
     border: 1px solid var(--border);
     border-radius: 14px;
     background: rgba(8, 13, 21, 0.72);
@@ -1082,31 +1082,36 @@ body::after {
 }
 
 .thanks-card-person {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    padding: 28px 24px;
-    text-align: center;
+    padding: 14px 16px;
+    text-align: left;
 }
 
 .thanks-card-person .thanks-index {
     align-self: center;
 }
 
+.thanks-body {
+    min-width: 0;
+}
+
 .thanks-avatar {
-    width: 96px;
-    height: 96px;
-    margin: 10px 0 4px;
-    border: 2px solid rgba(0, 229, 255, 0.5);
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border: 1px solid rgba(0, 229, 255, 0.5);
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 6px rgba(0, 229, 255, 0.05), 0 0 30px rgba(0, 229, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.05), 0 0 18px rgba(0, 229, 255, 0.15);
 }
 
 .thanks-bio {
-    margin: 0.6rem 0 0;
-    font-size: 0.84rem;
-    line-height: 1.8;
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.6;
     color: var(--secondary);
+    white-space: pre-line;
 }
 
 .thanks-assets {
