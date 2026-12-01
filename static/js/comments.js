@@ -36,7 +36,6 @@
     var authForm = null;
     var authMsg = null;
     var authSubmit = null;
-    var nameField = null;
 
     function el(tag, cls, text) {
         var node = document.createElement(tag);
@@ -126,7 +125,6 @@
                     '<button type="button" class="cm-tab" data-mode="signup">注册</button>' +
                 '</div>' +
                 '<form class="cm-auth-form">' +
-                    '<label class="cm-field cm-field-name" hidden><span>昵称</span><input name="display_name" type="text" maxlength="40" autocomplete="nickname"></label>' +
                     '<label class="cm-field"><span>邮箱</span><input name="email" type="email" required autocomplete="email"></label>' +
                     '<label class="cm-field"><span>密码</span><input name="password" type="password" required minlength="6" autocomplete="current-password"></label>' +
                     '<button class="cm-btn cm-btn-primary" type="submit">登录</button>' +
@@ -134,14 +132,13 @@
                 '</form>' +
                 '<div class="cm-divider"><span>或</span></div>' +
                 '<button type="button" class="cm-btn cm-btn-ghost cm-github">使用 GitHub 登录</button>' +
-                '<p class="cm-hint">不强制绑定 GitHub。登录后可以在评论框上方绑定。</p>' +
+                '<p class="cm-hint">注册只需要邮箱和密码。不强制绑定 GitHub，登录后可以在评论框上方绑定。</p>' +
             '</div>';
         document.body.appendChild(authModal);
 
         authForm = authModal.querySelector('.cm-auth-form');
         authMsg = authModal.querySelector('.cm-msg');
         authSubmit = authForm.querySelector('button[type="submit"]');
-        nameField = authModal.querySelector('.cm-field-name');
 
         authModal.querySelectorAll('.cm-tab').forEach(function (tab) {
             tab.addEventListener('click', function () {
@@ -160,24 +157,20 @@
             var fd = new FormData(authForm);
             var email = (fd.get('email') || '').trim();
             var password = fd.get('password') || '';
-            var name = (fd.get('display_name') || '').trim();
             if (!email || !password) {
                 authMsg.textContent = '请填写邮箱和密码。';
-                return;
-            }
-            if (authMode === 'signup' && !name) {
-                authMsg.textContent = '请填写昵称。';
                 return;
             }
             authSubmit.disabled = true;
             authMsg.textContent = '';
             try {
                 if (authMode === 'signup') {
+                    var display = email.split('@')[0] || '游客';
                     var signUp = await client.auth.signUp({
                         email: email,
                         password: password,
                         options: {
-                            data: { display_name: name },
+                            data: { display_name: display },
                             emailRedirectTo: window.location.href
                         }
                     });
@@ -220,9 +213,6 @@
         authModal.querySelectorAll('.cm-tab').forEach(function (tab) {
             tab.classList.toggle('is-active', tab.getAttribute('data-mode') === mode);
         });
-        var nameInput = authForm.querySelector('input[name="display_name"]');
-        nameField.hidden = mode !== 'signup';
-        nameInput.required = mode === 'signup';
         authSubmit.textContent = mode === 'signup' ? '注册' : '登录';
         authForm.querySelector('input[name="password"]').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
         authMsg.textContent = '';
