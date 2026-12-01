@@ -90,3 +90,15 @@ enableRobotsTXT = true
   name = "关于理想"
   url = "/ideal/"
   weight = 60
+
+[[menu.main]]
+  identifier = "guestbook"
+  name = "留言"
+  url = "/guestbook/"
+  weight = 65
+
+[[menu.main]]
+  identifier = "thanks"
+  name = "鸣谢"
+  url = "/thanks/"
+  weight = 70
