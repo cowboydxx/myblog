@@ -1,10 +1,5 @@
-# 友链格式：把下面的示例取消注释，复制一份改成朋友的站点信息。
-# 也可以直接在 GitHub 上编辑这个文件。
-#
-# friends:
-#   - name: "朋友的名字"
-#     url: "https://example.com"
-#     avatar: "https://example.com/avatar.png"
-#     description: "一句话介绍"
-
-friends: []
+friends:
+  - name: "无敌霸王龙"
+    url: "https://voide.top/"
+    avatar: "images/credits/bawanglong.jpg"
+    description: "信协web大手子"

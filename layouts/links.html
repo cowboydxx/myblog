@@ -29,7 +29,9 @@
         {{- $f := . }}
         <a class="friend-card" href="{{ $f.url }}" target="_blank" rel="noopener noreferrer">
             {{- with $f.avatar }}
-            <img class="friend-avatar" src="{{ . }}" alt="{{ $f.name }}" loading="lazy">
+            {{- $avatar := . -}}
+            {{- if not (strings.HasPrefix $avatar "http") }}{{ $avatar = $avatar | relURL }}{{ end -}}
+            <img class="friend-avatar" src="{{ $avatar }}" alt="{{ $f.name }}" loading="lazy">
             {{- else }}
             <span class="friend-avatar friend-avatar-fallback">友</span>
             {{- end }}
