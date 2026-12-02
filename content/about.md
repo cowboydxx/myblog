@@ -3,6 +3,9 @@ title: "自我介绍"
 date: 2026-11-30T12:00:00+08:00
 draft: false
 comments: false
+recent: true
+recentLabel: "关于"
+description: "为什么做这个网站，以及关于音乐和未来的一点想法。"
 ---
 
 ## 为什么做这个网站
