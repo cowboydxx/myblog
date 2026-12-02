@@ -3092,3 +3092,52 @@ html.cm-modal-open body {
         transform: none;
     }
 }
+
+/* ---------- 管理员顶部入口 ---------- */
+.header-nav {
+    position: relative;
+}
+
+.header-nav .admin-write-btn {
+    position: absolute;
+    top: 14px;
+    right: var(--gap);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    border-radius: 999px;
+    color: #bae6fd !important;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    background: rgba(56, 189, 248, 0.14);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.12), inset 0 0 12px rgba(56, 189, 248, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-nav .admin-write-btn:hover {
+    border-color: rgba(186, 230, 253, 0.8);
+    color: #e0f2fe !important;
+    background: rgba(56, 189, 248, 0.24);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.22), inset 0 0 12px rgba(56, 189, 248, 0.08);
+}
+
+.header-nav .admin-write-btn[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    .header-nav .admin-write-btn {
+        top: 13px;
+        right: var(--gap);
+        padding: 4px 9px;
+        font-size: 0.64rem;
+    }
+}

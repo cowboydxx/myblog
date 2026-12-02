@@ -261,6 +261,7 @@
             // ignore auth errors
         }
         renderAll();
+        document.dispatchEvent(new CustomEvent('auth:changed'));
     }
 
     function ensureRules() {
