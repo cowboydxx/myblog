@@ -9,6 +9,20 @@
 - 音乐：`content/music/` + `data/music.yaml` + `static/music/`
 - 背景图：`assets/images/bg-*.jpg`（CC 授权，来源见鸣谢页）
 
+## 拉取
+
+```bash
+git clone https://github.com/cowboydxx/myblog.git
+cd myblog
+```
+
+主题已经直接放在 `themes/PaperMod/`，**不需要再拉 Git 子模块**。
+如果网络较慢，可以只拉最近一次提交：
+
+```bash
+git clone --depth 1 https://github.com/cowboydxx/myblog.git
+```
+
 ## 本地预览
 
 ```bash

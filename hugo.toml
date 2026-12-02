@@ -9,7 +9,7 @@ enableRobotsTXT = true
   pagerSize = 10
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "JSON"]
 
 [params]
   description = "记录代码、音乐，和一路上的风景。"
@@ -34,8 +34,9 @@ enableRobotsTXT = true
   url = "https://github.com/cowboydxx"
 
 [[params.socialIcons]]
-  name = "rss"
-  url = "index.xml"
+  name = "douyin"
+  title = "抖音"
+  url = "https://www.douyin.com/user/MS4wLjABAAAAvUQ2lCjWJliyx0utDaV_wwjdRMn55TFFzUQFT5Sm0DaHv-q5D1OtOpNS2phNEbt9"
 
 [[menu.main]]
   identifier = "diary"
