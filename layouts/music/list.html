@@ -3,6 +3,8 @@
     <h1 class="page-title">{{ .Title }}</h1>
     {{- with .Content }}
     <div class="page-description md-content">{{ . }}</div>
+    {{- else }}
+    {{- with .Description }}<div class="page-description">{{ . }}</div>{{ end }}
     {{- end }}
 </header>
 
