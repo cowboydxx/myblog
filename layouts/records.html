@@ -1,0 +1,21 @@
+{{- define "main" }}
+<header class="page-header records-header">
+    <span class="guestbook-kicker">// RECORDS</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-description">按主题整理的文字与图片记录。</p>
+    <a class="records-admin-link" href="{{ "admin/" | relURL }}">写记录 →</a>
+</header>
+
+<div class="records-app" id="records-app">
+    <div class="records-filters" id="records-filters"></div>
+    <div class="records-list" id="records-list">
+        <div class="records-loading">加载中…</div>
+    </div>
+    <article class="records-detail" id="records-detail" hidden></article>
+</div>
+
+<script src="{{ "js/comments-config.js" | relURL }}"></script>
+<script src="{{ "js/vendor/marked.min.js" | relURL }}" defer></script>
+<script src="{{ "js/vendor/purify.min.js" | relURL }}" defer></script>
+<script src="{{ "js/records.js" | relURL }}" defer></script>
+{{- end }}

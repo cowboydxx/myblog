@@ -31,6 +31,11 @@ hugo server
 
 打开 http://localhost:1313/myblog/
 
+## 写作后台
+
+管理员登录 `/admin/` 后可以直接写文档、记录和上传图片，公开页在 `/records/`。
+说明见 `docs/content-editor.md`。
+
 ## 发布
 
 推送到 `main` 分支，GitHub Actions 自动构建并发布到 GitHub Pages。

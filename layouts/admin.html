@@ -1,0 +1,83 @@
+{{- define "main" }}
+<header class="page-header admin-header">
+    <span class="guestbook-kicker">// ADMIN</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-description">写文档、记录和图片，保存后会出现在「记录」页。</p>
+</header>
+
+<div class="admin-app" id="admin-app">
+    <div class="admin-auth" id="admin-auth">
+        <div class="admin-card">
+            <h2 class="admin-card-title">管理员登录</h2>
+            <form id="admin-login-form" class="admin-login-form">
+                <label>邮箱<input type="email" name="email" autocomplete="username" required></label>
+                <label>密码<input type="password" name="password" autocomplete="current-password" required></label>
+                <button type="submit" class="admin-primary">登录</button>
+            </form>
+            <p class="admin-msg" id="admin-auth-msg"></p>
+            <button type="button" class="admin-link" id="admin-logout-auth" hidden>退出当前账号</button>
+        </div>
+    </div>
+
+    <div class="admin-main" id="admin-main" hidden>
+        <div class="admin-topbar">
+            <span class="admin-who" id="admin-who"></span>
+            <div class="admin-top-actions">
+                <a class="admin-link" href="{{ "records/" | relURL }}" target="_blank" rel="noopener">查看记录 ↗</a>
+                <button type="button" class="admin-link" id="admin-logout">退出</button>
+            </div>
+        </div>
+
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <button type="button" class="admin-new" id="admin-new">+ 新建记录</button>
+                <div class="admin-list" id="admin-list"></div>
+            </aside>
+
+            <section class="admin-editor">
+                <form id="admin-form" class="admin-form">
+                    <div class="admin-row">
+                        <label class="admin-field">栏目
+                            <select id="admin-section"></select>
+                        </label>
+                        <label class="admin-field admin-field-grow">标题
+                            <input id="admin-title" type="text" required maxlength="120" placeholder="写个标题">
+                        </label>
+                    </div>
+
+                    <label class="admin-field">摘要
+                        <textarea id="admin-excerpt" rows="2" maxlength="240" placeholder="列表里显示的一句话，留空会自动截取正文"></textarea>
+                    </label>
+
+                    <div class="admin-tools">
+                        <button type="button" data-md="bold" title="加粗"><strong>B</strong></button>
+                        <button type="button" data-md="italic" title="斜体"><em>I</em></button>
+                        <button type="button" data-md="h2" title="小标题">H2</button>
+                        <button type="button" data-md="quote" title="引用">❝</button>
+                        <button type="button" data-md="code" title="代码">`</button>
+                        <button type="button" data-md="link" title="链接">链接</button>
+                        <label class="admin-upload">插入图片<input type="file" id="admin-image" accept="image/*" multiple hidden></label>
+                        <button type="button" id="admin-preview-toggle">预览</button>
+                    </div>
+
+                    <textarea id="admin-content" class="admin-content" rows="18" placeholder="用 Markdown 写正文，支持标题、列表、代码和图片。"></textarea>
+                    <div id="admin-preview" class="admin-preview post-content" hidden></div>
+
+                    <div class="admin-form-footer">
+                        <label class="admin-check"><input type="checkbox" id="admin-published" checked> 发布</label>
+                        <span class="admin-msg" id="admin-save-msg"></span>
+                        <button type="button" class="admin-secondary" id="admin-cancel" hidden>取消编辑</button>
+                        <button type="submit" class="admin-primary" id="admin-save">保存</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script src="{{ "js/comments-config.js" | relURL }}"></script>
+<script src="{{ "js/vendor/marked.min.js" | relURL }}" defer></script>
+<script src="{{ "js/vendor/purify.min.js" | relURL }}" defer></script>
+<script src="{{ "js/supabase.js" | relURL }}" defer></script>
+<script src="{{ "js/admin.js" | relURL }}" defer></script>
+{{- end }}

@@ -1,3 +1,6 @@
+{{- if eq .Layout "admin" -}}
+<meta name="robots" content="noindex,nofollow">
+{{- end -}}
 {{- $key := "cyber" -}}
 {{- if .IsHome -}}
   {{- $key = "cyber" -}}
