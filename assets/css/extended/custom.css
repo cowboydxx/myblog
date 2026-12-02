@@ -2639,6 +2639,41 @@ html.cm-modal-open body {
     font-size: 0.85rem;
     line-height: 1.7;
     color: var(--secondary);
+    white-space: pre-wrap;
+}
+
+.track-review-date {
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+    opacity: 0.75;
+}
+
+.track-review-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+}
+
+.track-review-actions button {
+    padding: 0;
+    border: 0;
+    color: var(--secondary);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.track-review-actions button:hover {
+    color: var(--accent);
+}
+
+.track-review-actions .track-review-delete:hover {
+    color: #ff5c8a;
 }
 
 .track-comments {

@@ -13,11 +13,13 @@
     }
 
     var client = window.supabase.createClient(cfg.url, cfg.anonKey);
+    window.__commentsClient = client;
     var RULES_KEY = 'cm-rules-v1';
     var appStates = apps.map(function (app) {
         return {
             el: app,
             pageKey: app.getAttribute('data-page-key') || ('page:' + window.location.pathname),
+            pinAdminReview: app.getAttribute('data-pin-admin-review') === '1',
             comments: [],
             loading: true,
             error: '',
@@ -303,7 +305,7 @@
     async function loadAll() {
         var keys = appStates.map(function (s) { return s.pageKey; });
         var res = await client.from('comments')
-            .select('*, author:profiles(display_name, avatar_url)')
+            .select('*, author:profiles(display_name, avatar_url, is_admin)')
             .in('page_key', keys)
             .order('created_at', { ascending: true });
         if (res.error) {
@@ -325,18 +327,33 @@
             s.error = '';
         });
         renderAll();
+        document.dispatchEvent(new CustomEvent('comments:updated'));
     }
 
     function renderAll() {
         appStates.forEach(renderApp);
     }
 
+    function pinnedReview(s) {
+        if (!s.pinAdminReview) return null;
+        var roots = s.comments.filter(function (c) {
+            return !c.parent_id && c.author && c.author.is_admin;
+        });
+        var pinned = roots.length ? roots[roots.length - 1] : null;
+        if (!pinned) return null;
+        // If people replied to the pinned review, keep it in the thread so replies stay visible.
+        var hasChildren = s.comments.some(function (c) { return c.parent_id === pinned.id; });
+        return hasChildren ? null : pinned;
+    }
+
     function renderApp(s) {
         var root = s.el;
         clear(root);
+        var pinned = pinnedReview(s);
+        var visibleCount = s.comments.length - (pinned ? 1 : 0);
 
         var toolbar = el('div', 'cm-toolbar');
-        toolbar.appendChild(el('span', 'cm-count', s.comments.length ? (s.comments.length + ' 条评论') : '还没有评论'));
+        toolbar.appendChild(el('span', 'cm-count', visibleCount ? (visibleCount + ' 条评论') : '还没有评论'));
 
         if (user) {
             var who = el('span', 'cm-who');
@@ -447,7 +464,9 @@
         }
 
         var list = el('div', 'cm-list');
-        var roots = s.comments.filter(function (c) { return !c.parent_id; });
+        var roots = s.comments.filter(function (c) {
+            return !c.parent_id && (!pinned || c.id !== pinned.id);
+        });
         if (!roots.length) {
             list.appendChild(el('div', 'cm-empty', '还没有评论，来抢个沙发。'));
         } else {
@@ -521,6 +540,8 @@
             if (rulesModal && !rulesModal.hidden) closeModal(rulesModal);
         }
     });
+
+    document.addEventListener('comments:refresh', function () { loadAll(); });
 
     buildRulesModal();
     buildAuthModal();
