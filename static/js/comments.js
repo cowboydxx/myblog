@@ -428,6 +428,7 @@
                 e.preventDefault();
                 var text = ta.value.trim();
                 if (!text) return;
+                var wasReply = !!s.replyTo;
                 submitBtn.disabled = true;
                 msg.textContent = '';
                 var ok = await ensureRules();
@@ -447,6 +448,20 @@
                     msg.textContent = insert.error.message;
                     return;
                 }
+
+                if (!wasReply && profile && profile.is_admin && s.pinAdminReview) {
+                    var reviewBlock = document.querySelector('.track-review[data-review-key="' + s.pageKey + '"]');
+                    if (reviewBlock) {
+                        var reviewText = reviewBlock.querySelector('[data-review-text]');
+                        if (reviewText) reviewText.textContent = text;
+                        var reviewDate = reviewBlock.querySelector('[data-review-date]');
+                        if (reviewDate) {
+                            var now = new Date();
+                            reviewDate.textContent = ' · ' + (now.getMonth() + 1) + '/' + now.getDate();
+                        }
+                    }
+                }
+
                 ta.value = '';
                 s.replyTo = null;
                 s.replyName = '';
