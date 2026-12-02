@@ -873,6 +873,35 @@ body::after {
     color: var(--accent);
 }
 
+.player-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-next {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    background: rgba(0, 229, 255, 0.06);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.player-next:hover:not(:disabled) {
+    border-color: rgba(0, 229, 255, 0.45);
+    background: rgba(0, 229, 255, 0.12);
+}
+
+.player-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 .player-row {
     display: flex;
     align-items: center;
@@ -900,6 +929,11 @@ body::after {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.player-cover img[hidden],
+.player-cover-placeholder[hidden] {
+    display: none;
 }
 
 .player-cover-placeholder {
@@ -1150,80 +1184,88 @@ body::after {
     margin-top: 22px;
 }
 
-.recent-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.recent-card {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-height: 156px;
-    padding: 15px 16px;
+.recent-list {
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background:
-        linear-gradient(145deg, rgba(0, 229, 255, 0.055), rgba(139, 92, 246, 0.035)),
-        rgba(8, 13, 21, 0.62);
+    background: rgba(8, 13, 21, 0.55);
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
     text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, padding-left 0.2s ease;
 }
 
-.recent-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(0, 229, 255, 0.42);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 20px rgba(0, 229, 255, 0.07);
+.recent-item + .recent-item {
+    border-top: 1px solid var(--border);
 }
 
-.recent-kicker {
+.recent-item:hover {
+    padding-left: 20px;
+    background: rgba(0, 229, 255, 0.05);
+}
+
+.recent-date {
+    flex-shrink: 0;
+    width: 42px;
     font-family: var(--mono);
-    font-size: 0.56rem;
-    letter-spacing: 0.13em;
+    font-size: 0.62rem;
     color: var(--accent);
+}
+
+.recent-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
 }
 
 .recent-title {
-    display: -webkit-box;
     overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.4;
     color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.recent-desc {
-    display: -webkit-box;
+.recent-meta {
     overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.73rem;
-    line-height: 1.55;
+    font-size: 0.72rem;
+    line-height: 1.45;
     color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .recent-arrow {
-    margin-top: auto;
-    padding-top: 4px;
+    flex-shrink: 0;
     font-family: var(--mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    color: var(--secondary);
+    transition: color 0.2s ease;
+}
+
+.recent-item:hover .recent-arrow {
     color: var(--accent);
 }
 
-.recent-card-empty {
-    border-style: dashed;
-    background: rgba(8, 13, 21, 0.4);
-}
-
-.recent-card-empty .recent-kicker {
+.recent-empty {
+    padding: 18px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    font-size: 0.8rem;
     color: var(--secondary);
 }
 
-.recent-card-empty .recent-arrow {
-    color: var(--secondary);
+.recent-empty a {
+    margin-left: 6px;
+    color: var(--accent);
 }
 
 /* ---------- 留言入口 ---------- */
@@ -2359,12 +2401,25 @@ html.cm-modal-open body {
         -webkit-line-clamp: 1;
     }
 
-    .recent-grid {
-        grid-template-columns: 1fr;
+    .recent-item {
+        gap: 10px;
+        padding: 12px 13px;
     }
 
-    .recent-card {
-        min-height: 132px;
+    .recent-item:hover {
+        padding-left: 15px;
+    }
+
+    .recent-date {
+        width: 36px;
+    }
+
+    .recent-title {
+        font-size: 0.84rem;
+    }
+
+    .recent-meta {
+        font-size: 0.68rem;
     }
 
     .section-card {

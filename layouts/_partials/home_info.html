@@ -70,35 +70,27 @@
         <span class="festival-kicker">// RECENT POSTS</span>
         <a class="festival-note" href="{{ "archives/" | relURL }}">全部内容 →</a>
     </div>
-    <div class="recent-grid">
+    {{- if $recent }}
+    <div class="recent-list">
         {{- range $recent }}
         {{- $label := or (index $sectionLabels .Section) .Section -}}
         {{- $desc := .Summary | plainify | htmlUnescape -}}
         {{- if not $desc }}{{ $desc = .Description }}{{ end -}}
-        <a class="recent-card" href="{{ .RelPermalink }}">
-            <span class="recent-kicker">{{ $label }} · {{ .Date.Format "01/02" }}</span>
-            <strong class="recent-title">{{ .Title }}</strong>
-            {{- with $desc }}<span class="recent-desc">{{ . | truncate 76 }}</span>{{ end }}
-            <span class="recent-arrow">阅读 →</span>
+        <a class="recent-item" href="{{ .RelPermalink }}">
+            <span class="recent-date">{{ .Date.Format "01/02" }}</span>
+            <span class="recent-body">
+                <strong class="recent-title">{{ .Title }}</strong>
+                <span class="recent-meta">{{ $label }}{{ with $desc }} · {{ . | truncate 58 }}{{ end }}</span>
+            </span>
+            <span class="recent-arrow">→</span>
         </a>
-        {{- end }}
-        {{- $missing := sub 3 (len $recent) -}}
-        {{- if gt $missing 0 -}}
-        {{- $placeholders := slice
-            (dict "kicker" "日记 · 待发布" "title" "最近发生的事" "desc" "这里会显示你最近发布的日记，先留个位置。" "url" "diary/")
-            (dict "kicker" "学习心得 · 待发布" "title" "最近在学什么" "desc" "这里会显示你最近发布的学习心得，先留个位置。" "url" "notes/")
-            (dict "kicker" "想法 · 待发布" "title" "最近在想什么" "desc" "这里会显示你最近发布的想法，先留个位置。" "url" "ideas/")
-        -}}
-        {{- range first $missing $placeholders }}
-        <a class="recent-card recent-card-empty" href="{{ .url | relURL }}">
-            <span class="recent-kicker">{{ .kicker }}</span>
-            <strong class="recent-title">{{ .title }}</strong>
-            <span class="recent-desc">{{ .desc }}</span>
-            <span class="recent-arrow">去发布 →</span>
-        </a>
-        {{- end }}
         {{- end }}
     </div>
+    {{- else }}
+    <div class="recent-empty">
+        还没有发布内容，第一篇会出现在这里。<a href="{{ "diary/" | relURL }}">去写一篇 →</a>
+    </div>
+    {{- end }}
 </section>
 
 <a class="home-guestbook" href="{{ "guestbook/" | relURL }}">
@@ -119,18 +111,18 @@
 <section class="home-player" id="home-player" aria-label="音乐播放器">
     <div class="player-top">
         <span class="player-kicker">// NOW PLAYING</span>
-        <a class="player-more" href="{{ "music/" | relURL }}">全部音乐 →</a>
+        <div class="player-actions">
+            <button class="player-next" id="home-player-next" type="button" aria-label="随机切歌" {{ if lt (len $tracks) 2 }}disabled{{ end }}>切歌 ⟳</button>
+            <a class="player-more" href="{{ "music/" | relURL }}">全部音乐 →</a>
+        </div>
     </div>
     <div class="player-row">
         <div class="player-cover-wrap">
             <div class="player-cover">
-                {{- if and $track $track.cover -}}
-                <img src="{{ $track.cover | relURL }}" alt="{{ $track.title }} 封面" loading="lazy">
-                {{- else -}}
-                <div class="player-cover-placeholder" aria-hidden="true">
+                <img id="home-player-cover" {{ if and $track $track.cover }}src="{{ $track.cover | relURL }}"{{ else }}hidden{{ end }} alt="" loading="lazy">
+                <div class="player-cover-placeholder" id="home-player-cover-fallback" aria-hidden="true" {{ if and $track $track.cover }}hidden{{ end }}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                 </div>
-                {{- end -}}
             </div>
             <button class="player-toggle" id="home-player-toggle" type="button" aria-label="播放" {{ if not $track }}disabled{{ end }}>
                 <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -153,6 +145,9 @@
     </div>
     <audio id="home-player-audio" preload="metadata" {{ if $track }}src="{{ $track.file | relURL }}"{{ end }}></audio>
 </section>
+{{- with $tracks }}
+<script type="application/json" id="home-player-tracks">{{ . | jsonify | safeJS }}</script>
+{{- end }}
 <script>
 (function () {
     var player = document.getElementById('home-player');
@@ -161,7 +156,23 @@
     var fill = document.getElementById('home-player-fill');
     var time = document.getElementById('home-player-time');
     var bar = document.getElementById('home-player-progress');
+    var tracksEl = document.getElementById('home-player-tracks');
+    var tracks = [];
+    var currentIndex = -1;
+
     if (!player || !audio || !btn) return;
+
+    var title = player.querySelector('.player-title');
+    var artist = player.querySelector('.player-artist');
+    var cover = document.getElementById('home-player-cover');
+    var coverFallback = document.getElementById('home-player-cover-fallback');
+    var next = document.getElementById('home-player-next');
+
+    if (tracksEl) {
+        try {
+            tracks = JSON.parse(tracksEl.textContent || '[]');
+        } catch (e) {}
+    }
 
     function fmt(seconds) {
         if (!isFinite(seconds)) return '0:00';
@@ -175,6 +186,52 @@
         var percent = duration ? (audio.currentTime / duration) * 100 : 0;
         fill.style.width = percent + '%';
         time.textContent = fmt(audio.currentTime) + ' / ' + fmt(duration);
+    }
+
+    function setTrack(index, autoplay) {
+        if (!tracks.length) return;
+        var track = tracks[index];
+        currentIndex = index;
+        audio.src = track.file;
+        title.textContent = track.title;
+        artist.textContent = track.artist || '';
+
+        if (cover && track.cover) {
+            cover.src = track.cover;
+            cover.alt = track.title + ' 封面';
+            cover.hidden = false;
+            if (coverFallback) coverFallback.hidden = true;
+        } else if (cover) {
+            cover.removeAttribute('src');
+            cover.alt = '';
+            cover.hidden = true;
+            if (coverFallback) coverFallback.hidden = false;
+        }
+
+        fill.style.width = '0%';
+        time.textContent = '0:00 / 0:00';
+        player.classList.remove('is-playing');
+        btn.setAttribute('aria-label', '播放');
+        if (autoplay) audio.play().catch(function () {});
+    }
+
+    function randomIndex(exclude) {
+        if (tracks.length < 2) return 0;
+        var index;
+        do {
+            index = Math.floor(Math.random() * tracks.length);
+        } while (index === exclude);
+        return index;
+    }
+
+    if (tracks.length) {
+        setTrack(randomIndex(-1), false);
+    }
+
+    if (next) {
+        next.addEventListener('click', function () {
+            if (tracks.length) setTrack(randomIndex(currentIndex), true);
+        });
     }
 
     btn.addEventListener('click', function () {
