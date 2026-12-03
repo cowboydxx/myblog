@@ -23,6 +23,16 @@ cd myblog
 git clone --depth 1 https://github.com/cowboydxx/myblog.git
 ```
 
+如果只是看代码 / 本地预览，不拉音乐（体积会小很多）：
+
+```bash
+git clone --filter=blob:none --no-checkout --depth 1 https://github.com/cowboydxx/myblog.git
+cd myblog
+git sparse-checkout init --no-cone
+git sparse-checkout set '/*' '!static/music/'
+git checkout main
+```
+
 ## 本地预览
 
 ```bash

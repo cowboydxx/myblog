@@ -3,21 +3,31 @@
 {{- end -}}
 {{- $key := "cyber" -}}
 {{- if .IsHome -}}
-  {{- $key = "cyber" -}}
+  {{- $key = "festival" -}}
 {{- else if or (eq .Section "diary") (eq .Section "travel") -}}
   {{- $key = "beach" -}}
+{{- else if eq .Section "gaming" -}}
+  {{- $key = "pool" -}}
+{{- else if or (eq .Section "music") (eq .Section "my-music") -}}
+  {{- $key = "confetti" -}}
+{{- else if or (eq .Section "daily") (eq .Section "ideas") -}}
+  {{- $key = "sunset" -}}
 {{- else if eq .Section "notes" -}}
   {{- $key = "snow" -}}
-{{- else if eq .Section "music" -}}
-  {{- $key = "train" -}}
 {{- end -}}
 {{- $overlay := "linear-gradient(180deg, rgba(3, 6, 12, 0.22) 0%, rgba(3, 6, 12, 0.55) 45%, rgba(3, 6, 12, 0.86) 100%)" -}}
 {{- if eq $key "beach" -}}
   {{- $overlay = "linear-gradient(180deg, rgba(10, 4, 18, 0.52) 0%, rgba(10, 4, 18, 0.7) 45%, rgba(5, 3, 10, 0.9) 100%)" -}}
 {{- else if eq $key "snow" -}}
   {{- $overlay = "linear-gradient(180deg, rgba(6, 10, 20, 0.5) 0%, rgba(6, 10, 20, 0.68) 45%, rgba(4, 7, 14, 0.9) 100%)" -}}
-{{- else if eq $key "train" -}}
-  {{- $overlay = "linear-gradient(180deg, rgba(4, 4, 8, 0.4) 0%, rgba(4, 4, 8, 0.62) 45%, rgba(3, 3, 6, 0.88) 100%)" -}}
+{{- else if eq $key "pool" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(4, 12, 18, 0.34) 0%, rgba(4, 10, 16, 0.58) 45%, rgba(2, 6, 12, 0.88) 100%)" -}}
+{{- else if eq $key "sunset" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(10, 5, 12, 0.32) 0%, rgba(8, 4, 12, 0.56) 45%, rgba(4, 2, 8, 0.88) 100%)" -}}
+{{- else if eq $key "festival" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.26) 0%, rgba(4, 3, 12, 0.58) 45%, rgba(2, 2, 8, 0.9) 100%)" -}}
+{{- else if eq $key "confetti" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.24) 0%, rgba(4, 3, 12, 0.56) 45%, rgba(2, 2, 8, 0.9) 100%)" -}}
 {{- end -}}
 {{- $path := printf "images/bg-%s.jpg" $key -}}
 {{- with resources.Get $path -}}
