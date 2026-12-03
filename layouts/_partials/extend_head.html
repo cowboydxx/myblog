@@ -21,13 +21,13 @@
 {{- else if eq $key "snow" -}}
   {{- $overlay = "linear-gradient(180deg, rgba(6, 10, 20, 0.5) 0%, rgba(6, 10, 20, 0.68) 45%, rgba(4, 7, 14, 0.9) 100%)" -}}
 {{- else if eq $key "pool" -}}
-  {{- $overlay = "linear-gradient(180deg, rgba(4, 12, 18, 0.34) 0%, rgba(4, 10, 16, 0.58) 45%, rgba(2, 6, 12, 0.88) 100%)" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(4, 12, 18, 0.24) 0%, rgba(4, 10, 16, 0.46) 45%, rgba(2, 6, 12, 0.84) 100%)" -}}
 {{- else if eq $key "sunset" -}}
-  {{- $overlay = "linear-gradient(180deg, rgba(10, 5, 12, 0.32) 0%, rgba(8, 4, 12, 0.56) 45%, rgba(4, 2, 8, 0.88) 100%)" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(10, 5, 12, 0.22) 0%, rgba(8, 4, 12, 0.44) 45%, rgba(4, 2, 8, 0.82) 100%)" -}}
 {{- else if eq $key "festival" -}}
-  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.26) 0%, rgba(4, 3, 12, 0.58) 45%, rgba(2, 2, 8, 0.9) 100%)" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.20) 0%, rgba(4, 3, 12, 0.46) 45%, rgba(2, 2, 8, 0.86) 100%)" -}}
 {{- else if eq $key "confetti" -}}
-  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.24) 0%, rgba(4, 3, 12, 0.56) 45%, rgba(2, 2, 8, 0.9) 100%)" -}}
+  {{- $overlay = "linear-gradient(180deg, rgba(5, 4, 14, 0.18) 0%, rgba(4, 3, 12, 0.44) 45%, rgba(2, 2, 8, 0.84) 100%)" -}}
 {{- end -}}
 {{- $path := printf "images/bg-%s.jpg" $key -}}
 {{- with resources.Get $path -}}
