@@ -21,6 +21,7 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
   ShowShareButtons = false
+  comments = true
   DateFormat = "2006年1月2日"
 
   [params.homeInfoParams]

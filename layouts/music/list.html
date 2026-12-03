@@ -8,6 +8,8 @@
     {{- end }}
 </header>
 
+<div class="section-like-row">{{ partial "likes.html" . }}</div>
+
 <section class="music-list" aria-label="音乐列表">
     {{- $tracks := hugo.Data.music.tracks -}}
     {{- if $tracks }}
@@ -48,6 +50,13 @@
         <p>还没有收藏歌曲，之后慢慢加。</p>
     </div>
     {{- end }}
+</section>
+
+<section class="comments section-comments" id="section-comments">
+    <div class="comments-head">
+        <h2 class="comments-title">// 板块评论</h2>
+    </div>
+    <div class="comments-app" data-page-key="page:music/_index.md"></div>
 </section>
 {{- if $tracks }}{{ partial "comments_assets.html" . }}{{ end }}
 <script src="{{ "js/music-reviews.js" | relURL }}?v=2" defer></script>

@@ -1,0 +1,4 @@
+{{- $key := printf "page:%s" .RelPermalink -}}
+{{- with .File }}{{ $key = printf "page:%s" .Path }}{{ end -}}
+{{- $key = replace $key "\\" "/" -}}
+{{- return $key -}}
