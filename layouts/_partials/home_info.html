@@ -1,11 +1,5 @@
 {{- $banner := resources.Get "images/anime-summer-beach-wallpaper.png" -}}
 
-<div class="ip-welcome" aria-live="polite">
-    <span class="ip-welcome-dot" aria-hidden="true"></span>
-    <span>这位来自<strong id="visitor-ip">远方</strong>的朋友，欢迎光临</span>
-</div>
-<script src="{{ "js/ip-welcome.js" | relURL }}?v=1" defer></script>
-
 <nav class="profile-links" aria-label="更多栏目">
     <a class="profile-link profile-link-travel" href="{{ "travel/" | relURL }}">
         <span class="profile-link-icon" aria-hidden="true">

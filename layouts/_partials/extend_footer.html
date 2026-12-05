@@ -3,6 +3,7 @@
     <div class="welcome-panel">
         <p class="welcome-kicker">// WELCOME TO JF</p>
         <h2 class="welcome-title" id="welcome-title">哎呦，不错哦</h2>
+        <p class="welcome-location">这位来自<span id="welcome-location">远方</span>的朋友，欢迎光临</p>
         <p class="welcome-sub">来了就是朋友了</p>
         <button class="welcome-btn" id="welcome-enter" type="button">进入站点 <span aria-hidden="true">→</span></button>
     </div>
@@ -32,6 +33,70 @@
         var btn = document.getElementById('welcome-enter');
         if (btn) btn.focus({ preventScroll: true });
     });
+
+    function cleanLocation(value) {
+        return String(value || '')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*(电信|联通|移动|铁通|教育网|广电|长城宽带).*$/, '')
+            .replace(/^中国\s*/, '')
+            .replace(/\s+/g, '')
+            .trim();
+    }
+
+    function fetchTimeout(url, ms) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, ms);
+        return fetch(url, { cache: 'no-store', signal: controller.signal }).finally(function () {
+            clearTimeout(timer);
+        });
+    }
+
+    async function loadLocation() {
+        var el = document.getElementById('welcome-location');
+        if (!el) return;
+
+        var cacheKey = 'jf-visitor-location';
+        try {
+            var cached = sessionStorage.getItem(cacheKey);
+            if (cached) {
+                el.textContent = cached;
+                return;
+            }
+        } catch (error) {}
+
+        function setLocation(value) {
+            if (!value) return;
+            el.textContent = value;
+            try { sessionStorage.setItem(cacheKey, value); } catch (error) {}
+        }
+
+        try {
+            var res = await fetchTimeout('https://myip.ipip.net', 3500);
+            if (res.ok) {
+                var text = await res.text();
+                var match = text.match(/来自于[：:]\s*(.+)/);
+                var location = match ? cleanLocation(match[1]) : '';
+                if (location) {
+                    setLocation(location);
+                    return;
+                }
+            }
+        } catch (error) {}
+
+        try {
+            var res2 = await fetchTimeout('https://ipwho.is/', 3500);
+            if (res2.ok) {
+                var data = await res2.json();
+                var parts = [data.country, data.region, data.city].filter(Boolean);
+                if (parts.length) {
+                    setLocation(parts.join(' · '));
+                    return;
+                }
+            }
+        } catch (error) {}
+    }
+
+    loadLocation();
 
     var closed = false;
     function close() {
