@@ -3351,3 +3351,50 @@ html.cm-modal-open body {
         padding: 15px;
     }
 }
+
+/* ---------- 访客欢迎 ---------- */
+.ip-welcome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 14px;
+    padding: 7px 12px;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 999px;
+    color: var(--secondary);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    background: rgba(8, 13, 21, 0.55);
+}
+
+.ip-welcome-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+}
+
+.ip-welcome strong {
+    margin: 0 0.18em;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+@media (max-width: 640px) {
+    .ip-welcome {
+        width: 100%;
+        border-radius: 12px;
+        font-size: 0.68rem;
+    }
+
+    .ip-welcome strong {
+        font-size: 0.66rem;
+    }
+}
