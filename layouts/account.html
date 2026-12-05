@@ -1,0 +1,87 @@
+{{- define "main" }}
+<header class="page-header account-header">
+    <span class="guestbook-kicker">// ACCOUNT</span>
+    <h1 class="page-title">账号中心</h1>
+    <p class="page-description">登录、注册，或者修改你的名字和头像。</p>
+</header>
+
+<div class="account-app" id="account-app">
+    <section class="account-auth" id="account-auth">
+        <div class="account-auth-grid">
+            <form class="admin-card account-card" id="account-login-form">
+                <h2 class="account-card-title">登录</h2>
+                <p class="account-sub">已有账号，直接登录。</p>
+                <label class="admin-field">邮箱
+                    <input name="email" type="email" required autocomplete="email">
+                </label>
+                <label class="admin-field">密码
+                    <input name="password" type="password" required autocomplete="current-password">
+                </label>
+                <button class="admin-primary" type="submit">登录</button>
+            </form>
+
+            <form class="admin-card account-card" id="account-register-form">
+                <h2 class="account-card-title">注册</h2>
+                <p class="account-sub">第一次来？注册一个论坛账号。</p>
+                <label class="admin-field">用户名
+                    <input name="display_name" type="text" required maxlength="40" autocomplete="nickname">
+                </label>
+                <label class="admin-field">邮箱
+                    <input name="email" type="email" required autocomplete="email">
+                </label>
+                <label class="admin-field">密码
+                    <input name="password" type="password" required minlength="6" autocomplete="new-password">
+                </label>
+                <button class="admin-primary" type="submit">注册</button>
+            </form>
+        </div>
+
+        <div class="account-github-row">
+            <span>也可以用 GitHub 登录：</span>
+            <button class="admin-secondary" type="button" id="account-github">使用 GitHub 登录</button>
+        </div>
+        <p class="admin-msg" id="account-auth-msg"></p>
+    </section>
+
+    <section class="account-profile" id="account-profile" hidden>
+        <div class="account-profile-card">
+            <div class="account-profile-head">
+                <span class="account-avatar-wrap">
+                    <img id="account-avatar-preview" alt="头像" hidden>
+                    <span id="account-avatar-fallback" class="account-avatar-fallback" aria-hidden="true">?</span>
+                </span>
+                <div>
+                    <h2 id="account-display">账号</h2>
+                    <p id="account-email"></p>
+                </div>
+            </div>
+
+            <form id="account-profile-form" class="account-profile-form">
+                <label class="admin-field">显示名字
+                    <input id="account-name" type="text" maxlength="40" required>
+                </label>
+                <label class="admin-field">头像
+                    <input id="account-avatar" type="file" accept="image/*">
+                </label>
+                <div class="account-actions">
+                    <button class="admin-primary" type="submit" id="account-save">保存资料</button>
+                    <button class="admin-secondary" type="button" id="account-logout">退出登录</button>
+                </div>
+                <p class="admin-msg" id="account-profile-msg"></p>
+            </form>
+        </div>
+
+        <div class="account-admin" id="account-admin" hidden>
+            <div class="account-admin-head">
+                <h2>注册用户</h2>
+                <button class="admin-secondary" type="button" id="account-users-toggle">查看注册用户</button>
+            </div>
+            <div class="account-users-list" id="account-users-list" hidden></div>
+        </div>
+    </section>
+</div>
+
+<script src="{{ "js/comments-config.js" | relURL }}"></script>
+<script src="{{ "js/supabase.js" | relURL }}" defer></script>
+<script src="{{ "js/account.js" | relURL }}?v=1" defer></script>
+{{- end }}

@@ -3224,3 +3224,237 @@ html.cm-modal-open body {
         align-items: flex-start;
     }
 }
+
+/* ---------- 账号中心 ---------- */
+.account-header {
+    text-align: center;
+}
+
+.account-header .guestbook-kicker {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+}
+
+.account-app {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.account-auth[hidden],
+.account-profile[hidden],
+.account-admin[hidden],
+.account-users-list[hidden],
+#account-avatar-preview[hidden] {
+    display: none !important;
+}
+
+.account-auth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.account-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: none;
+}
+
+.account-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+}
+
+.account-sub {
+    margin: -6px 0 2px;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.account-github-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.72rem;
+    color: var(--secondary);
+}
+
+.account-profile-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background:
+        linear-gradient(150deg, rgba(0, 229, 255, 0.045), rgba(139, 92, 246, 0.025)),
+        rgba(8, 13, 21, 0.62);
+}
+
+.account-profile-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-profile-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--primary);
+}
+
+.account-profile-head p {
+    margin: 3px 0 0;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    color: var(--secondary);
+}
+
+.account-avatar-wrap {
+    display: flex;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 229, 255, 0.06);
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.account-avatar-wrap img,
+.account-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.account-admin {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(8, 13, 21, 0.55);
+}
+
+.account-admin-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.account-admin-head h2 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+}
+
+.account-users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.account-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(5, 9, 16, 0.55);
+}
+
+.account-user-avatar {
+    display: flex;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(0, 229, 255, 0.07);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.account-user-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.account-user-body strong {
+    font-size: 0.8rem;
+    color: var(--primary);
+}
+
+.account-user-body span {
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-user-body .account-user-meta {
+    opacity: 0.7;
+}
+
+.account-user-badge {
+    flex-shrink: 0;
+    padding: 2px 7px;
+    border: 1px solid rgba(255, 47, 179, 0.35);
+    border-radius: 999px;
+    color: var(--accent-2);
+    font-family: var(--mono);
+    font-size: 0.52rem;
+}
+
+@media (max-width: 700px) {
+    .account-auth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-profile-card {
+        padding: 16px;
+    }
+
+    .account-admin {
+        padding: 15px;
+    }
+}

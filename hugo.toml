@@ -40,6 +40,12 @@ enableRobotsTXT = true
   url = "https://www.douyin.com/user/MS4wLjABAAAAvUQ2lCjWJliyx0utDaV_wwjdRMn55TFFzUQFT5Sm0DaHv-q5D1OtOpNS2phNEbt9"
 
 [[menu.main]]
+  identifier = "account"
+  name = "账号"
+  url = "/account/"
+  weight = 5
+
+[[menu.main]]
   identifier = "diary"
   name = "日记"
   url = "/diary/"
