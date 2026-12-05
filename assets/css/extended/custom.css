@@ -2064,100 +2064,6 @@ body::after {
     color: var(--secondary);
 }
 
-/* ---------- ESPN 实时足球 ---------- */
-.home-news {
-    margin-top: 18px;
-}
-
-.news-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.news-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: rgba(8, 13, 21, 0.6);
-    transition: border-color 0.2s ease;
-}
-
-.news-item:hover {
-    border-color: rgba(0, 229, 255, 0.4);
-}
-
-.news-thumb {
-    flex-shrink: 0;
-    width: 96px;
-    height: 54px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    object-fit: cover;
-}
-
-.news-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.news-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 2px;
-}
-
-.news-time {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    color: var(--accent);
-}
-
-.news-title {
-    display: block;
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: var(--primary);
-    text-decoration: none;
-}
-
-a.news-title:hover {
-    color: var(--accent);
-    text-decoration: underline;
-}
-
-.news-desc {
-    margin: 4px 0 0;
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.72rem;
-    line-height: 1.55;
-    color: var(--secondary);
-}
-
-.news-source {
-    font-family: var(--mono);
-    font-size: 0.55rem;
-    color: var(--secondary);
-    opacity: 0.6;
-}
-
-.news-credit {
-    margin: 10px 0 0;
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
-    color: var(--secondary);
-    opacity: 0.7;
-}
-
 /* ---------- 评论系统 ---------- */
 .comments,
 .comments-app,
@@ -3012,19 +2918,6 @@ html.cm-modal-open body {
 
     .profile-link-text strong {
         font-size: 0.78rem;
-    }
-
-    .news-source {
-        display: none;
-    }
-
-    .news-thumb {
-        width: 72px;
-        height: 42px;
-    }
-
-    .news-desc {
-        -webkit-line-clamp: 1;
     }
 
     .recent-item {
